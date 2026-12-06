@@ -266,8 +266,7 @@ export default function FeaturesPage() {
               </h3>
               <p className="mt-3 text-base leading-relaxed text-[#5a4663]">
                 Set alarms dynamically linked to Islamic prayer times (e.g., 15
-                minutes before Fajr, 30 minutes after Dhuhr, or halfway between
-                Fajr and Dhuhr).
+                minutes before Fajr or 30 minutes after Dhuhr).
               </p>
 
               <ul className="mt-6 space-y-3 text-sm text-[#1b0a22] sm:text-base">
@@ -375,7 +374,8 @@ export default function FeaturesPage() {
                   International Timezone Lock
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                  Lock alarms to specific timezones so you never miss an event when traveling.
+                  Lock alarms to specific timezones so you never miss an event
+                  when traveling.
                 </p>
               </div>
             </div>
@@ -550,7 +550,7 @@ export default function FeaturesPage() {
                   alt="Salarm Qibla interactive map alignment"
                 />
                 <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Interactive Map Alignment
+                  Interactive Map Alignment (Salarm Exclusive)
                 </p>
               </div>
             </div>
@@ -578,13 +578,20 @@ export default function FeaturesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#e7dce9] bg-white p-5">
-                  <h3 className="text-base font-bold text-[#22002b]">
-                    Interactive Map Alignment
-                  </h3>
+                <div className="rounded-2xl border border-[#ffcc00]/60 bg-white p-5 shadow-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-bold text-[#22002b]">
+                      Interactive Map Alignment
+                    </h3>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#ffcc00] px-2.5 py-0.5 text-[11px] font-bold text-[#22002b]">
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      <span>Advanced · Salarm Exclusive</span>
+                    </span>
+                  </div>
                   <p className="mt-1.5 text-sm text-[#5a4663]">
-                    View location on a map to visually align the Qibla relative
-                    to real-world landmarks.
+                    View your location on an interactive map to visually align
+                    the Qibla direction relative to real-world landmarks—without
+                    relying solely on magnetometer calibration.
                   </p>
                 </div>
               </div>

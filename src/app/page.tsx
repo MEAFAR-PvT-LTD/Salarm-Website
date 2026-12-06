@@ -7,10 +7,10 @@ import {
   Building2,
   Compass,
   Download,
-  MapPin,
+  Globe,
+  LayoutGrid,
   ShieldCheck,
   Smartphone,
-  SunMoon,
 } from "lucide-react";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { GITHUB_README_URL } from "@/lib/releases";
@@ -18,45 +18,51 @@ import { GITHUB_README_URL } from "@/lib/releases";
 export const metadata: Metadata = {
   title: "Salarm – Never Miss a Salah",
   description:
-    "Set your Salah Alarms and never miss a salah. Salarm combines prayer times with powerful alarm functionality to help you wake up at the right time, wherever you are.",
+    "Set your Salah Alarms and never miss a salah. Salarm brings together smart prayer alarms, and a complete clock suite — everything you need to stay on time and connected to your prayers.",
 };
 
 const KEY_FEATURES = [
   {
     icon: AlarmClock,
-    title: "Salah-Relative Alarms",
+    title: "Dynamic Relational Salah Alarms",
     description:
-      "Set an alarm relative to any prayer—like 5 minutes after Fajr—instead of constantly updating fixed clock times.",
-  },
-  {
-    icon: SunMoon,
-    title: "Summer & Winter Ready",
-    description:
-      "Set your Fajr alarm once and let it shift automatically with sunrise and sunset throughout the entire year.",
+      "Set alarms relative to any prayer — like 15 minutes before Fajr — with a single year-round rule.",
+    href: "/features#alarms",
   },
   {
     icon: ShieldCheck,
     title: "Safety Cap & Auto-Dismiss",
     description:
-      "Add a safety cap or auto-stop rule (such as 0 minutes before Sunrise) so alarms stay within valid prayer windows.",
+      "Add 'no earlier than' or 'no later than' caps and automatic cutoff times so missed alarms dismiss before the next prayer window begins.",
+    href: "/features#alarms",
   },
   {
-    icon: MapPin,
-    title: "Location-Aware Timings",
+    icon: Globe,
+    title: "International Timezone Lock",
     description:
-      "GPS-based prayer calculations and a live countdown to the next Salah, wherever you travel in the world.",
+      "Lock alarms to specific target timezones with automatic DST handling, live UTC offsets, and GPS-aware prayer recalculation when traveling.",
+    href: "/features#alarms",
   },
   {
     icon: Building2,
-    title: "Masjid Jamaat & Auto-DND",
+    title: "Masjid Alarms & Community Suite",
     description:
-      "Follow your local mosque's Jamaat schedule, scan Masjid QR codes, and silence your phone automatically during prayer.",
+      "Configure custom Jama'at date intervals, enable automated device DND during prayer, sync masjid events to alarms, and export PNG/PDF/SVG timesheets with QR codes.",
+    href: "/features#masjid",
   },
   {
     icon: Compass,
-    title: "Qibla & Everyday Tools",
+    title: "Qibla & Full Clock Suite",
     description:
-      "Includes a built-in Qibla compass alongside standard alarms, world clock, timer, and stopwatch.",
+      "Includes World Clock, concurrent Timers, Stopwatch with lap sharing, live Salah countdowns, and a Qibla compass with interactive map alignment.",
+    href: "/features#qibla",
+  },
+  {
+    icon: LayoutGrid,
+    title: "6 Home Screen Widgets",
+    description:
+      "Customize Digital, Analog, Vertical, Next Alarm, Salah Timeline, and Salah Countdown widgets with colors, dials, and layout controls.",
+    href: "/features#widgets",
   },
 ];
 
@@ -65,25 +71,44 @@ const HOW_IT_WORKS = [
     step: "01",
     title: "Pick Your Salah or Masjid",
     description:
-      "Choose a daily prayer like Fajr, Dhuhr, Asr, Maghrib, Isha, or a Masjid Jamaat schedule as your alarm anchor.",
-    image: "/Screenshots/salah_times_page.jpeg",
-    alt: "Salarm Salah Times screen showing daily prayer schedule and countdown",
+      "Check live Salah countdowns for your GPS location or any city worldwide, or import a local mosque schedule via QR code.",
+    image: "/gifs/salah_times.gif",
+    alt: "Salarm Salah Times live countdown and daily prayer schedule",
   },
   {
     step: "02",
-    title: "Customize Offsets & Rules",
+    title: "Set Relational Rules Once",
     description:
-      "Set minutes before or after the prayer, add an optional cap, and enable auto-stop before Sunrise.",
-    image: "/Screenshots/new_salarm.jpeg",
-    alt: "Salarm Salah Alarm setup dialog with offset and auto-stop before Sunrise",
+      "Link an alarm before or after any prayer, add optional window caps and auto-silence cutoffs, and tag it for effortless filtering.",
+    image: "/gifs/new_salah_alarm.gif",
+    alt: "Creating a dynamic relational Salah alarm in Salarm",
   },
   {
     step: "03",
-    title: "Wake Up Right, All Year",
+    title: "Stay Synced All Year",
     description:
-      "Manage all your #Salah, #Masjid, and #Work alarms in one place while Salarm adjusts every day automatically.",
+      "Keep #Salah, #Masjid, #Work, and #International alarms in one place while Salarm adapts automatically across seasons and timezones.",
     image: "/Screenshots/alarms_page.jpeg",
     alt: "Salarm Alarm list showing Fajr, Work, Juma, and Asr alarms",
+  },
+];
+
+const WIDGET_PREVIEWS = [
+  {
+    name: "Salah Timeline",
+    src: "/imgs/appwidget_salah_timeline_preview.png",
+  },
+  {
+    name: "Salah Countdown",
+    src: "/imgs/appwidget_salah_countdown_preview.png",
+  },
+  {
+    name: "Digital Clock",
+    src: "/imgs/appwidget_digital_clock_preview.png",
+  },
+  {
+    name: "Analog Clock",
+    src: "/imgs/appwidget_analog_clock_preview.png",
   },
 ];
 
@@ -115,13 +140,13 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-                Set your Salah Alarms and never miss a salah! Salarm combines
-                all the needs of a prayer app with all the functionalities of an
-                alarm app.
+                Salarm brings together smart prayer alarms, and a complete clock
+                suite — everything you need to stay on time and connected to
+                your prayers.
               </p>
 
               <p className="mt-3 max-w-xl text-base leading-relaxed text-white/65">
-                Set your Fajr alarm once, and wake up at the right time, summer
+                Set your Salarm once, and wake up at the right time, summer
                 or winter, wherever you are in the world.
               </p>
 
@@ -185,44 +210,46 @@ export default function HomePage() {
               Why Salarm
             </span>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#22002b] sm:text-4xl">
-              Prayer Times Meet a Real Alarm App
+              Prayer Times Meet a Full-Featured Clock Suite
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-[#5a4663]">
               Most prayer apps only send quiet notifications that are easy to
-              sleep through. Traditional alarm apps force you to manually change
-              your Fajr alarm every few weeks as the seasons shift. Salarm
-              unites both worlds—giving you dependable, customizable alarms
-              anchored directly to daily Salah times.
+              sleep through. Traditional alarm apps force you to manually update
+              your Fajr alarm every few weeks as seasons shift. Salarm unites
+              both worlds—giving you dependable alarms, world clock, timer,
+              stopwatch, Qibla, and Masjid tools in one open-source Android app.
             </p>
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
               <p className="text-sm font-bold text-[#22002b]">
-                Set Once, Adjusts Daily
+                Year-Round Single Rule
               </p>
               <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Your alarm tracks the shifting dawn and prayer schedule
+                Anchor alarms to Salah times once and let them adjust
                 automatically across summer and winter.
               </p>
             </div>
             <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
               <p className="text-sm font-bold text-[#22002b]">
-                Built for Real Mornings
+                Built for Real Mornings &amp; Travel
               </p>
               <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Keep your work alarms and Salah alarms side by side with tag
-                filters like <span className="font-mono text-xs">#Salah</span>{" "}
-                and <span className="font-mono text-xs">#Masjid</span>.
+                Organize <span className="font-mono text-xs">#Salah</span>,{" "}
+                <span className="font-mono text-xs">#Masjid</span>,{" "}
+                <span className="font-mono text-xs">#Work</span>, and{" "}
+                <span className="font-mono text-xs">#International</span>{" "}
+                timezone-locked alarms side by side.
               </p>
             </div>
             <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
               <p className="text-sm font-bold text-[#22002b]">
-                Masjid &amp; Travel Friendly
+                AMOLED, Direct Boot &amp; Open Source
               </p>
               <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Updates prayer timings using your location and supports mosque
-                Jamaat configurations via QR codes.
+                Includes Light/Dark/AMOLED themes, Material You colors, JSON
+                backup/restore, Direct Boot, and reproducible builds.
               </p>
             </div>
           </div>
@@ -254,8 +281,9 @@ export default function HomePage() {
             {KEY_FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div
+                <Link
                   key={feature.title}
+                  href={feature.href}
                   className="group rounded-2xl border border-[#e7dce9] bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#22002b]/25 hover:shadow-md"
                 >
                   <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#22002b] text-[#ffcc00] transition-transform group-hover:scale-105">
@@ -267,7 +295,7 @@ export default function HomePage() {
                   <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
                     {feature.description}
                   </p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -312,7 +340,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Download CTA Section */}
+      {/* 5. Home Screen Widgets Strip */}
+      <section className="border-t border-[#e7dce9] bg-[#faf8fb] py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
+                Launcher Integration
+              </span>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#22002b] sm:text-3xl">
+                6 Customizable Home Screen Widgets
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-[#5a4663] sm:text-base">
+                Keep Salah timelines, live prayer countdowns, next alarms, and
+                digital or analog clocks right on your Android home screen.
+              </p>
+            </div>
+            <Link
+              href="/features#widgets"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#22002b] underline decoration-[#ffcc00] decoration-2 underline-offset-4 transition-colors hover:text-[#430a52]"
+            >
+              <span>Explore all 6 widgets</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {WIDGET_PREVIEWS.map((widget) => (
+              <div
+                key={widget.name}
+                className="flex flex-col items-center rounded-2xl border border-[#e7dce9] bg-white p-4 text-center shadow-xs"
+              >
+                <div className="flex h-28 items-center justify-center">
+                  <Image
+                    src={widget.src}
+                    alt={`${widget.name} widget preview`}
+                    width={160}
+                    height={112}
+                    className="max-h-24 w-auto object-contain"
+                  />
+                </div>
+                <p className="mt-3 text-xs font-bold text-[#22002b] sm:text-sm">
+                  {widget.name}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Download CTA Section */}
       <section className="relative overflow-hidden bg-[#22002b] py-16 text-white sm:py-24">
         <div
           aria-hidden="true"
@@ -328,8 +405,9 @@ export default function HomePage() {
             Ready to Set Your Salah Alarms?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Download Salarm for Android and keep your daily prayers and alarms
-            effortlessly in sync—summer or winter, at home or traveling.
+            Download Salarm for Android and keep your daily prayers, masjid
+            schedules, and alarms effortlessly in sync—summer or winter, at home
+            or traveling.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
