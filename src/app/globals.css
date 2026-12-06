@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-plum: #22002b;
+  --brand-plum-deep: #14001a;
+  --brand-plum-mid: #2f043b;
+  --brand-plum-light: #430a52;
+  --brand-gold: #ffcc00;
+  --brand-gold-hover: #ffd633;
+  --brand-gold-soft: rgba(255, 204, 0, 0.14);
+
+  --background: #faf8fb;
+  --foreground: #1b0a22;
+  --muted-foreground: #5a4663;
+  --surface: #ffffff;
+  --surface-subtle: #f3edf6;
+  --border-subtle: #e7dce9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-plum: var(--brand-plum);
+  --color-plum-deep: var(--brand-plum-deep);
+  --color-plum-mid: var(--brand-plum-mid);
+  --color-plum-light: var(--brand-plum-light);
+  --color-gold: var(--brand-gold);
+  --color-gold-hover: var(--brand-gold-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle Islamic-inspired geometric lattice pattern (very low opacity) */
+.bg-subtle-lattice {
+  background-image: radial-gradient(
+    rgba(255, 204, 0, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.bg-subtle-lattice-dark {
+  background-image: radial-gradient(
+    rgba(34, 0, 43, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
 }
