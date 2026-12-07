@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.qwibbler.salarm",
+      "sha256_cert_fingerprints": [
+        "88:95:78:42:C8:08:02:7E:16:E5:F8:87:DF:69:72:10:0A:E7:74:7C:10:B8:27:50:07:BB:B9:E9:51:55:A2:31",
+        "60:2A:BD:1F:04:81:62:C4:1A:BA:C2:A1:35:26:F8:97:D8:53:DD:26:6B:73:60:1C:E5:61:C6:AC:A2:F8:2F:E2",
+        "F7:39:D3:C1:37:8A:32:F4:93:60:1A:4D:98:62:1C:26:12:F0:8C:2F:77:06:2B:80:61:FC:E5:F9:27:8B:4C:A6"
+      ]
+    }
+  }
+]
