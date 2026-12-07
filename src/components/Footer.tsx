@@ -69,7 +69,7 @@ export function Footer() {
                   href="/mc"
                   className="transition-colors hover:text-[#ffcc00]"
                 >
-                  Masjid QR Code
+                  Masjid Card
                 </Link>
               </li>
             </ul>
@@ -104,7 +104,7 @@ export function Footer() {
                   href="/mc"
                   className="transition-colors hover:text-[#ffcc00]"
                 >
-                  Open Mosque Configuration
+                  See Masjid Card
                 </Link>
               </li>
             </ul>
