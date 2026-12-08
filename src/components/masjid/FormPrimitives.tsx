@@ -134,6 +134,90 @@ export function Tag({
   );
 }
 
+interface ToggleSwitchProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  "aria-label": string;
+}
+
+export function ToggleSwitch({
+  checked,
+  onChange,
+  "aria-label": ariaLabel,
+}: ToggleSwitchProps) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={ariaLabel}
+      onClick={() => onChange(!checked)}
+      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+        checked ? "bg-[#22002b]" : "bg-[#d5c8da]"
+      }`}
+    >
+      <span
+        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+          checked ? "translate-x-6" : "translate-x-1"
+        }`}
+      />
+    </button>
+  );
+}
+
+interface LabeledTextInputProps extends TextInputProps {
+  id: string;
+  label: ReactNode;
+  labelSize?: "sm" | "xs";
+  wrapperClassName?: string;
+}
+
+export function LabeledTextInput({
+  id,
+  label,
+  labelSize = "sm",
+  wrapperClassName = "",
+  className = "",
+  ...props
+}: LabeledTextInputProps) {
+  return (
+    <div className={wrapperClassName}>
+      <FieldLabel htmlFor={id} size={labelSize}>
+        {label}
+      </FieldLabel>
+      <TextInput id={id} className={`mt-1 ${className}`} {...props} />
+    </div>
+  );
+}
+
+interface LabeledSelectInputProps extends SelectInputProps {
+  id: string;
+  label: ReactNode;
+  labelSize?: "sm" | "xs";
+  wrapperClassName?: string;
+}
+
+export function LabeledSelectInput({
+  id,
+  label,
+  labelSize = "sm",
+  wrapperClassName = "",
+  className = "",
+  children,
+  ...props
+}: LabeledSelectInputProps) {
+  return (
+    <div className={wrapperClassName}>
+      <FieldLabel htmlFor={id} size={labelSize}>
+        {label}
+      </FieldLabel>
+      <SelectInput id={id} className={`mt-1 ${className}`} {...props}>
+        {children}
+      </SelectInput>
+    </div>
+  );
+}
+
 interface SectionCardProps {
   headingId: string;
   title: string;

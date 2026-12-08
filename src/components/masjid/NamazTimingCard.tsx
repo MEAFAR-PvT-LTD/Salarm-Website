@@ -8,7 +8,13 @@ import {
   type TimingFormState,
 } from "@/lib/masjid/timing-form";
 import type { RoundingDirection, SalahType } from "@/lib/masjid/types";
-import { FieldLabel, SelectInput, Tag, TextInput } from "./FormPrimitives";
+import {
+  FieldLabel,
+  LabeledSelectInput,
+  Tag,
+  TextInput,
+  ToggleSwitch,
+} from "./FormPrimitives";
 import { MinutesInput } from "./MinutesInput";
 
 interface NamazTimingCardProps {
@@ -42,22 +48,11 @@ export function NamazTimingCard({
       {/* Card Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={state.enabled}
+          <ToggleSwitch
+            checked={state.enabled}
+            onChange={(enabled) => onUpdate({ enabled })}
             aria-label={`Include ${PRAYER_LABELS[salahType]} timing`}
-            onClick={() => onUpdate({ enabled: !state.enabled })}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-              state.enabled ? "bg-[#22002b]" : "bg-[#d5c8da]"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                state.enabled ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
+          />
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-base font-extrabold text-[#22002b]">
@@ -104,79 +99,66 @@ export function NamazTimingCard({
                   Event time set at
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                  <div>
-                    <FieldLabel htmlFor={`offset-min-${salahType}`} size="xs">
-                      Minutes
-                    </FieldLabel>
-                    <MinutesInput
-                      id={`offset-min-${salahType}`}
-                      value={state.offsetMinutes}
-                      onChange={(val) => onUpdate({ offsetMinutes: val })}
-                    />
-                  </div>
+                  <MinutesInput
+                    id={`offset-min-${salahType}`}
+                    label="Minutes"
+                    value={state.offsetMinutes}
+                    onChange={(val) => onUpdate({ offsetMinutes: val })}
+                  />
 
-                  <div>
-                    <FieldLabel htmlFor={`offset-dir-${salahType}`} size="xs">
-                      Direction
-                    </FieldLabel>
-                    <SelectInput
-                      id={`offset-dir-${salahType}`}
-                      value={state.offsetDirection}
-                      onChange={(e) =>
-                        onUpdate({
-                          offsetDirection: e.target.value as "AFTER" | "BEFORE",
-                        })
-                      }
-                      className="mt-1 font-semibold"
-                    >
-                      <option value="AFTER">Minutes after</option>
-                      <option value="BEFORE">Minutes before</option>
-                    </SelectInput>
-                  </div>
+                  <LabeledSelectInput
+                    id={`offset-dir-${salahType}`}
+                    label="Direction"
+                    labelSize="xs"
+                    value={state.offsetDirection}
+                    onChange={(e) =>
+                      onUpdate({
+                        offsetDirection: e.target.value as "AFTER" | "BEFORE",
+                      })
+                    }
+                    className="font-semibold"
+                  >
+                    <option value="AFTER">after</option>
+                    <option value="BEFORE">before</option>
+                  </LabeledSelectInput>
 
                   {!isMaghribAnchor && (
-                    <div>
-                      <FieldLabel htmlFor={`extreme-${salahType}`} size="xs">
-                        Interval Extreme
-                      </FieldLabel>
-                      <SelectInput
-                        id={`extreme-${salahType}`}
-                        value={state.isLatest ? "LATEST" : "EARLIEST"}
-                        onChange={(e) =>
-                          onUpdate({
-                            isLatest: e.target.value === "LATEST",
-                          })
-                        }
-                        className="mt-1 font-semibold"
-                      >
-                        <option value="LATEST">Latest time of</option>
-                        <option value="EARLIEST">Earliest time of</option>
-                      </SelectInput>
-                    </div>
-                  )}
-
-                  <div>
-                    <FieldLabel htmlFor={`anchor-${salahType}`} size="xs">
-                      Reference Event
-                    </FieldLabel>
-                    <SelectInput
-                      id={`anchor-${salahType}`}
-                      value={state.anchorEvent}
+                    <LabeledSelectInput
+                      id={`extreme-${salahType}`}
+                      label="Interval Extreme"
+                      labelSize="xs"
+                      value={state.isLatest ? "LATEST" : "EARLIEST"}
                       onChange={(e) =>
                         onUpdate({
-                          anchorEvent: e.target
-                            .value as TimingFormState["anchorEvent"],
+                          isLatest: e.target.value === "LATEST",
                         })
                       }
-                      className="mt-1 font-semibold"
+                      className="font-semibold"
                     >
-                      {ANCHOR_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </SelectInput>
-                  </div>
+                      <option value="LATEST">latest time of</option>
+                      <option value="EARLIEST">earliest time of</option>
+                    </LabeledSelectInput>
+                  )}
+
+                  <LabeledSelectInput
+                    id={`anchor-${salahType}`}
+                    label="Reference Event"
+                    labelSize="xs"
+                    value={state.anchorEvent}
+                    onChange={(e) =>
+                      onUpdate({
+                        anchorEvent: e.target
+                          .value as TimingFormState["anchorEvent"],
+                      })
+                    }
+                    className="font-semibold"
+                  >
+                    {ANCHOR_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </LabeledSelectInput>
                 </div>
               </div>
 
@@ -224,47 +206,33 @@ export function NamazTimingCard({
 
                       {state.roundingEnabled && (
                         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
-                          <div>
-                            <FieldLabel
-                              htmlFor={`round-dir-${salahType}`}
-                              size="xs"
-                            >
-                              Rounding Direction
-                            </FieldLabel>
-                            <SelectInput
-                              id={`round-dir-${salahType}`}
-                              surface="subtle"
-                              value={state.roundingDirection}
-                              onChange={(e) =>
-                                onUpdate({
-                                  roundingDirection: e.target
-                                    .value as RoundingDirection,
-                                })
-                              }
-                              className="mt-1"
-                            >
-                              <option value="NEAREST">To the nearest</option>
-                              <option value="UP">Up to</option>
-                              <option value="DOWN">Down to</option>
-                            </SelectInput>
-                          </div>
-                          <div>
-                            <FieldLabel
-                              htmlFor={`round-int-${salahType}`}
-                              size="xs"
-                            >
-                              Interval (minutes)
-                            </FieldLabel>
-                            <MinutesInput
-                              id={`round-int-${salahType}`}
-                              min={1}
-                              value={state.roundingInterval}
-                              onChange={(val) =>
-                                onUpdate({ roundingInterval: val })
-                              }
-                              className="bg-[#faf8fb]"
-                            />
-                          </div>
+                          <LabeledSelectInput
+                            id={`round-dir-${salahType}`}
+                            label="Rounding Direction"
+                            labelSize="xs"
+                            surface="subtle"
+                            value={state.roundingDirection}
+                            onChange={(e) =>
+                              onUpdate({
+                                roundingDirection: e.target
+                                  .value as RoundingDirection,
+                              })
+                            }
+                          >
+                            <option value="NEAREST">To the nearest</option>
+                            <option value="UP">Up to</option>
+                            <option value="DOWN">Down to</option>
+                          </LabeledSelectInput>
+                          <MinutesInput
+                            id={`round-int-${salahType}`}
+                            label="Interval"
+                            min={1}
+                            value={state.roundingInterval}
+                            onChange={(val) =>
+                              onUpdate({ roundingInterval: val })
+                            }
+                            className="bg-[#faf8fb]"
+                          />
                         </div>
                       )}
                     </div>
@@ -287,46 +255,32 @@ export function NamazTimingCard({
 
                         {state.adjustmentEnabled && (
                           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
-                            <div>
-                              <FieldLabel
-                                htmlFor={`adj-min-${salahType}`}
-                                size="xs"
-                              >
-                                Adjustment (minutes)
-                              </FieldLabel>
-                              <MinutesInput
-                                id={`adj-min-${salahType}`}
-                                value={state.adjustmentMinutes}
-                                onChange={(val) =>
-                                  onUpdate({ adjustmentMinutes: val })
-                                }
-                                className="bg-[#faf8fb]"
-                              />
-                            </div>
-                            <div>
-                              <FieldLabel
-                                htmlFor={`adj-dir-${salahType}`}
-                                size="xs"
-                              >
-                                Direction
-                              </FieldLabel>
-                              <SelectInput
-                                id={`adj-dir-${salahType}`}
-                                surface="subtle"
-                                value={state.adjustmentDirection}
-                                onChange={(e) =>
-                                  onUpdate({
-                                    adjustmentDirection: e.target.value as
-                                      | "EARLIER"
-                                      | "LATER",
-                                  })
-                                }
-                                className="mt-1"
-                              >
-                                <option value="EARLIER">Minutes earlier</option>
-                                <option value="LATER">Minutes later</option>
-                              </SelectInput>
-                            </div>
+                            <MinutesInput
+                              id={`adj-min-${salahType}`}
+                              label="Adjustment (minutes)"
+                              value={state.adjustmentMinutes}
+                              onChange={(val) =>
+                                onUpdate({ adjustmentMinutes: val })
+                              }
+                              className="bg-[#faf8fb]"
+                            />
+                            <LabeledSelectInput
+                              id={`adj-dir-${salahType}`}
+                              label="Direction"
+                              labelSize="xs"
+                              surface="subtle"
+                              value={state.adjustmentDirection}
+                              onChange={(e) =>
+                                onUpdate({
+                                  adjustmentDirection: e.target.value as
+                                    | "EARLIER"
+                                    | "LATER",
+                                })
+                              }
+                            >
+                              <option value="EARLIER">Minutes earlier</option>
+                              <option value="LATER">Minutes later</option>
+                            </LabeledSelectInput>
                           </div>
                         )}
                       </div>

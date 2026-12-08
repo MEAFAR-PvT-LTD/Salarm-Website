@@ -8,6 +8,7 @@ import { isValidTimeZone } from "@/lib/masjid/prayer-times";
 import {
   ActionButton,
   FieldLabel,
+  LabeledTextInput,
   SelectInput,
   Tag,
   TextInput,
@@ -330,34 +331,28 @@ export function LocationPicker({
       )}
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div>
-          <FieldLabel htmlFor="masjid-lat" size="xs">
-            Latitude
-          </FieldLabel>
-          <TextInput
-            id="masjid-lat"
-            type="number"
-            step="any"
-            value={latitude}
-            onChange={(e) => onCoordinatesChange(e.target.value, longitude)}
-            placeholder="e.g. 31.5204"
-            className="mt-1 font-mono"
-          />
-        </div>
-        <div>
-          <FieldLabel htmlFor="masjid-lon" size="xs">
-            Longitude
-          </FieldLabel>
-          <TextInput
-            id="masjid-lon"
-            type="number"
-            step="any"
-            value={longitude}
-            onChange={(e) => onCoordinatesChange(latitude, e.target.value)}
-            placeholder="e.g. 74.3587"
-            className="mt-1 font-mono"
-          />
-        </div>
+        <LabeledTextInput
+          id="masjid-lat"
+          label="Latitude"
+          labelSize="xs"
+          type="number"
+          step="any"
+          value={latitude}
+          onChange={(e) => onCoordinatesChange(e.target.value, longitude)}
+          placeholder="e.g. 31.5204"
+          className="font-mono"
+        />
+        <LabeledTextInput
+          id="masjid-lon"
+          label="Longitude"
+          labelSize="xs"
+          type="number"
+          step="any"
+          value={longitude}
+          onChange={(e) => onCoordinatesChange(latitude, e.target.value)}
+          placeholder="e.g. 74.3587"
+          className="font-mono"
+        />
       </div>
 
       <div className="mt-4">

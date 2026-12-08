@@ -13,9 +13,9 @@ import type {
 } from "@/lib/masjid/types";
 import {
   FieldLabel,
+  LabeledSelectInput,
+  LabeledTextInput,
   SectionCard,
-  SelectInput,
-  TextInput,
 } from "./FormPrimitives";
 import { LocationPicker } from "./LocationPicker";
 
@@ -68,20 +68,20 @@ export function MasjidDetailsSection(props: MasjidDetailsSectionProps) {
     >
       <div className="space-y-6">
         {/* Masjid Name */}
-        <div>
-          <FieldLabel htmlFor="masjid-name">
-            Masjid Name <span className="text-red-600">*</span>
-          </FieldLabel>
-          <TextInput
-            id="masjid-name"
-            surface="subtle"
-            type="text"
-            value={props.name}
-            onChange={(e) => props.onNameChange(e.target.value)}
-            placeholder="e.g. Jamia Masjid Al-Noor"
-            className="mt-1.5 px-4 py-2.5"
-          />
-        </div>
+        <LabeledTextInput
+          id="masjid-name"
+          label={
+            <>
+              Masjid Name <span className="text-red-600">*</span>
+            </>
+          }
+          surface="subtle"
+          type="text"
+          value={props.name}
+          onChange={(e) => props.onNameChange(e.target.value)}
+          placeholder="e.g. Jamia Masjid Al-Noor"
+          className="mt-1.5 px-4 py-2.5"
+        />
 
         {/* Location & Timezone */}
         <LocationPicker
@@ -102,115 +102,101 @@ export function MasjidDetailsSection(props: MasjidDetailsSectionProps) {
 
         {/* Address, City, Country */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="sm:col-span-3">
-            <FieldLabel htmlFor="masjid-address">
-              Street Address{" "}
-              <span className="text-xs font-normal text-[#5a4663]">
-                (optional, shown on card)
-              </span>
-            </FieldLabel>
-            <TextInput
-              id="masjid-address"
-              surface="subtle"
-              type="text"
-              value={props.address}
-              onChange={(e) => props.onAddressChange(e.target.value)}
-              placeholder="e.g. 123 Main Street"
-              className="mt-1.5 px-4 py-2.5"
-            />
-          </div>
-          <div>
-            <FieldLabel htmlFor="masjid-city">City</FieldLabel>
-            <TextInput
-              id="masjid-city"
-              surface="subtle"
-              type="text"
-              value={props.cityName}
-              onChange={(e) => props.onCityNameChange(e.target.value)}
-              placeholder="e.g. Lahore"
-              className="mt-1.5 px-4 py-2.5"
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <FieldLabel htmlFor="masjid-country">Country</FieldLabel>
-            <TextInput
-              id="masjid-country"
-              surface="subtle"
-              type="text"
-              value={props.countryName}
-              onChange={(e) => props.onCountryNameChange(e.target.value)}
-              placeholder="e.g. Pakistan"
-              className="mt-1.5 px-4 py-2.5"
-            />
-          </div>
+          <LabeledTextInput
+            id="masjid-address"
+            wrapperClassName="sm:col-span-3"
+            label={
+              <>
+                Street Address{" "}
+                <span className="text-xs font-normal text-[#5a4663]">
+                  (optional, shown on card)
+                </span>
+              </>
+            }
+            surface="subtle"
+            type="text"
+            value={props.address}
+            onChange={(e) => props.onAddressChange(e.target.value)}
+            placeholder="e.g. 123 Main Street"
+            className="mt-1.5 px-4 py-2.5"
+          />
+          <LabeledTextInput
+            id="masjid-city"
+            label="City"
+            surface="subtle"
+            type="text"
+            value={props.cityName}
+            onChange={(e) => props.onCityNameChange(e.target.value)}
+            placeholder="e.g. Lahore"
+            className="mt-1.5 px-4 py-2.5"
+          />
+          <LabeledTextInput
+            id="masjid-country"
+            wrapperClassName="sm:col-span-2"
+            label="Country"
+            surface="subtle"
+            type="text"
+            value={props.countryName}
+            onChange={(e) => props.onCountryNameChange(e.target.value)}
+            placeholder="e.g. Pakistan"
+            className="mt-1.5 px-4 py-2.5"
+          />
         </div>
 
         {/* Calculation Settings */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <FieldLabel htmlFor="masjid-calc-method">
-              Calculation Method
-            </FieldLabel>
-            <SelectInput
-              id="masjid-calc-method"
-              surface="subtle"
-              value={props.calcMethodSelect}
-              onChange={(e) =>
-                props.onCalcMethodSelectChange(
-                  e.target.value as CalculationMethodName | "CUSTOM"
-                )
-              }
-              className="mt-1.5 py-2.5"
-            >
-              {CALC_METHODS.map((m) => (
-                <option key={m.value} value={m.value}>
-                  {m.label}
-                </option>
-              ))}
-            </SelectInput>
-          </div>
+          <LabeledSelectInput
+            id="masjid-calc-method"
+            label="Calculation Method"
+            surface="subtle"
+            value={props.calcMethodSelect}
+            onChange={(e) =>
+              props.onCalcMethodSelectChange(
+                e.target.value as CalculationMethodName | "CUSTOM"
+              )
+            }
+            className="mt-1.5 py-2.5"
+          >
+            {CALC_METHODS.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </LabeledSelectInput>
 
-          <div>
-            <FieldLabel htmlFor="masjid-high-lat">
-              High Latitude Rule
-            </FieldLabel>
-            <SelectInput
-              id="masjid-high-lat"
-              surface="subtle"
-              value={props.highLatitudeRule}
-              onChange={(e) =>
-                props.onHighLatitudeRuleChange(
-                  e.target.value as HighLatitudeRuleName
-                )
-              }
-              className="mt-1.5 py-2.5"
-            >
-              <option value="AUTO">{autoHighLatLabel}</option>
-              {EXPLICIT_HIGH_LAT_RULES.map((r) => (
-                <option key={r.value} value={r.value}>
-                  {r.label}
-                </option>
-              ))}
-            </SelectInput>
-          </div>
+          <LabeledSelectInput
+            id="masjid-high-lat"
+            label="High Latitude Rule"
+            surface="subtle"
+            value={props.highLatitudeRule}
+            onChange={(e) =>
+              props.onHighLatitudeRuleChange(
+                e.target.value as HighLatitudeRuleName
+              )
+            }
+            className="mt-1.5 py-2.5"
+          >
+            <option value="AUTO">{autoHighLatLabel}</option>
+            {EXPLICIT_HIGH_LAT_RULES.map((r) => (
+              <option key={r.value} value={r.value}>
+                {r.label}
+              </option>
+            ))}
+          </LabeledSelectInput>
 
-          <div>
-            <FieldLabel htmlFor="masjid-madhab">
-              Asr Juristic Method (Madhab)
-            </FieldLabel>
-            <SelectInput
-              id="masjid-madhab"
-              surface="subtle"
-              value={props.madhab}
-              onChange={(e) =>
-                props.onMadhabChange(e.target.value as MadhabName)
-              }
-              className="mt-1.5 py-2.5"
-            >
-              <option value="SHAFI">Shafi / Standard (1x shadow)</option>
-              <option value="HANAFI">Hanafi (2x shadow)</option>
-            </SelectInput>
-          </div>
+          <LabeledSelectInput
+            id="masjid-madhab"
+            label="Asr Juristic Method (Madhab)"
+            surface="subtle"
+            value={props.madhab}
+            onChange={(e) =>
+              props.onMadhabChange(e.target.value as MadhabName)
+            }
+            className="mt-1.5 py-2.5"
+          >
+            <option value="SHAFI">Shafi / Standard (1x shadow)</option>
+            <option value="HANAFI">Hanafi (2x shadow)</option>
+          </LabeledSelectInput>
         </div>
 
         {/* Custom Calculation Method Angles */}
@@ -221,52 +207,42 @@ export function MasjidDetailsSection(props: MasjidDetailsSectionProps) {
               <span>Custom Calculation Parameters</span>
             </div>
             <div className="mt-3 grid gap-4 sm:grid-cols-3">
-              <div>
-                <FieldLabel htmlFor="custom-fajr-angle" size="xs">
-                  Fajr Angle (degrees)
-                </FieldLabel>
-                <TextInput
-                  id="custom-fajr-angle"
-                  type="number"
-                  step="0.1"
-                  value={props.customFajrAngle}
-                  onChange={(e) => props.onCustomFajrAngleChange(e.target.value)}
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <FieldLabel htmlFor="custom-isha-type" size="xs">
-                  Isha Mode
-                </FieldLabel>
-                <SelectInput
-                  id="custom-isha-type"
-                  value={props.customIshaType}
-                  onChange={(e) =>
-                    props.onCustomIshaTypeChange(
-                      e.target.value as "ANGLE" | "INTERVAL"
-                    )
-                  }
-                  className="mt-1"
-                >
-                  <option value="ANGLE">Twilight Angle (degrees)</option>
-                  <option value="INTERVAL">Minutes after Maghrib</option>
-                </SelectInput>
-              </div>
-              <div>
-                <FieldLabel htmlFor="custom-isha-val" size="xs">
-                  {props.customIshaType === "INTERVAL"
+              <LabeledTextInput
+                id="custom-fajr-angle"
+                label="Fajr Angle (degrees)"
+                labelSize="xs"
+                type="number"
+                step="0.1"
+                value={props.customFajrAngle}
+                onChange={(e) => props.onCustomFajrAngleChange(e.target.value)}
+              />
+              <LabeledSelectInput
+                id="custom-isha-type"
+                label="Isha Mode"
+                labelSize="xs"
+                value={props.customIshaType}
+                onChange={(e) =>
+                  props.onCustomIshaTypeChange(
+                    e.target.value as "ANGLE" | "INTERVAL"
+                  )
+                }
+              >
+                <option value="ANGLE">Twilight Angle (degrees)</option>
+                <option value="INTERVAL">Minutes after Maghrib</option>
+              </LabeledSelectInput>
+              <LabeledTextInput
+                id="custom-isha-val"
+                label={
+                  props.customIshaType === "INTERVAL"
                     ? "Isha Interval (minutes)"
-                    : "Isha Angle (degrees)"}
-                </FieldLabel>
-                <TextInput
-                  id="custom-isha-val"
-                  type="number"
-                  step={props.customIshaType === "INTERVAL" ? "1" : "0.1"}
-                  value={props.customIshaValue}
-                  onChange={(e) => props.onCustomIshaValueChange(e.target.value)}
-                  className="mt-1"
-                />
-              </div>
+                    : "Isha Angle (degrees)"
+                }
+                labelSize="xs"
+                type="number"
+                step={props.customIshaType === "INTERVAL" ? "1" : "0.1"}
+                value={props.customIshaValue}
+                onChange={(e) => props.onCustomIshaValueChange(e.target.value)}
+              />
             </div>
           </div>
         )}

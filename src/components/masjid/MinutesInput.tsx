@@ -7,6 +7,7 @@ import { INPUT_BASE_CLASS } from "./FormPrimitives";
 
 interface MinutesInputProps {
   id: string;
+  label?: string;
   value: string;
   onChange: (value: string) => void;
   min?: number;
@@ -20,6 +21,7 @@ interface MinutesInputProps {
  */
 export function MinutesInput({
   id,
+  label,
   value,
   onChange,
   min = 0,
@@ -44,8 +46,16 @@ export function MinutesInput({
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative mt-1">
-      <div className="relative flex items-center">
+    <div ref={containerRef} className="relative">
+      {label && (
+        <label
+          htmlFor={id}
+          className="block text-[11px] font-semibold text-[#5a4663]"
+        >
+          {label}
+        </label>
+      )}
+      <div className={`relative flex items-center ${label ? "mt-1" : ""}`}>
         <input
           id={id}
           type="number"
@@ -53,7 +63,7 @@ export function MinutesInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setOpen(true)}
-          className={`${INPUT_BASE_CLASS} py-2 pl-3 pr-16 font-semibold ${className}`}
+          className={`${INPUT_BASE_CLASS} py-2 pl-3 pr-16 font-semibold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${className}`}
         />
         <button
           type="button"
