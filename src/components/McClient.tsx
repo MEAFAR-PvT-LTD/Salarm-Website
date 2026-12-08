@@ -6,6 +6,8 @@ import {
   AlertTriangle,
   Download,
   ExternalLink,
+  Pencil,
+  Plus,
   QrCode,
   Smartphone,
 } from "lucide-react";
@@ -51,8 +53,15 @@ export function McClient() {
 
           <div className="mt-6 flex flex-col gap-3">
             <Link
-              href={`/mc${SAMPLE_MC_QUERY}`}
+              href="/masjid"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ffcc00] px-6 py-3 text-sm font-bold text-[#22002b] shadow-xs transition-all hover:bg-[#ffd633]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Create a Masjid</span>
+            </Link>
+            <Link
+              href={`/mc${SAMPLE_MC_QUERY}`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
             >
               <span>Preview Sample Masjid Card</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -155,6 +164,13 @@ export function McClient() {
               <span>Get Android App</span>
             </a>
           </div>
+          <Link
+            href={`/masjid?${rawQuery}`}
+            className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-5 py-2.5 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
+          >
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+            <span>Edit the masjid</span>
+          </Link>
           <p className="mt-3 text-center text-[11px] text-[#5a4663]">
             Timezone: <span className="font-mono">{resolvedTz}</span> &middot;{" "}
             {parsed.masjid.latitude.toFixed(4)},{" "}

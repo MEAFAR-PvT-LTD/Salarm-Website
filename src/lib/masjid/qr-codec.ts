@@ -384,6 +384,19 @@ export function decodeMasjidQr(qrOrQuery: string): ParsedMasjidResult | null {
     masjid.timezoneId = tz && tz.trim() ? tz.trim() : null;
   }
 
+  if (params.addr !== undefined) {
+    const addr = decodeUriComponentSafe(params.addr);
+    if (addr && addr.trim()) masjid.address = addr.trim();
+  }
+  if (params.city !== undefined) {
+    const city = decodeUriComponentSafe(params.city);
+    if (city && city.trim()) masjid.cityName = city.trim();
+  }
+  if (params.ctry !== undefined) {
+    const ctry = decodeUriComponentSafe(params.ctry);
+    if (ctry && ctry.trim()) masjid.countryName = ctry.trim();
+  }
+
   const cCode = params.c ? decodeUriComponentSafe(params.c) : null;
   if (cCode) {
     const calcEnum = CODE_TO_CALC[cCode.toLowerCase()];
@@ -485,6 +498,16 @@ export function encodeMasjidQr(
 
   if (masjid.timezoneId && masjid.timezoneId.trim()) {
     entries.push(["tz", encodeUriComponent(masjid.timezoneId.trim())]);
+  }
+
+  if (masjid.address && masjid.address.trim()) {
+    entries.push(["addr", encodeUriComponent(masjid.address.trim())]);
+  }
+  if (masjid.cityName && masjid.cityName.trim()) {
+    entries.push(["city", encodeUriComponent(masjid.cityName.trim())]);
+  }
+  if (masjid.countryName && masjid.countryName.trim()) {
+    entries.push(["ctry", encodeUriComponent(masjid.countryName.trim())]);
   }
 
   if (masjid.calcMethod && parseCustomCalcMethod(masjid.calcMethod) !== null) {

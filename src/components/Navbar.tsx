@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/features", label: "Features" },
   { href: "/download", label: "Download" },
-  { href: "/mc", label: "Masjid Card" },
+  { href: "/masjid", label: "Masjid" },
 ];
 
 export function Navbar() {
