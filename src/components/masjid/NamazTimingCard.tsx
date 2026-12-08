@@ -9,6 +9,7 @@ import {
 } from "@/lib/masjid/timing-form";
 import type { RoundingDirection, SalahType } from "@/lib/masjid/types";
 import {
+  BinaryToggle,
   FieldLabel,
   LabeledSelectInput,
   Tag,
@@ -106,38 +107,32 @@ export function NamazTimingCard({
                     onChange={(val) => onUpdate({ offsetMinutes: val })}
                   />
 
-                  <LabeledSelectInput
+                  <BinaryToggle
                     id={`offset-dir-${salahType}`}
                     label="Direction"
-                    labelSize="xs"
                     value={state.offsetDirection}
-                    onChange={(e) =>
-                      onUpdate({
-                        offsetDirection: e.target.value as "AFTER" | "BEFORE",
-                      })
+                    options={[
+                      { value: "AFTER", label: "After" },
+                      { value: "BEFORE", label: "Before" },
+                    ]}
+                    onChange={(offsetDirection) =>
+                      onUpdate({ offsetDirection })
                     }
-                    className="font-semibold"
-                  >
-                    <option value="AFTER">after</option>
-                    <option value="BEFORE">before</option>
-                  </LabeledSelectInput>
+                  />
 
                   {!isMaghribAnchor && (
-                    <LabeledSelectInput
+                    <BinaryToggle
                       id={`extreme-${salahType}`}
                       label="Interval Extreme"
-                      labelSize="xs"
                       value={state.isLatest ? "LATEST" : "EARLIEST"}
-                      onChange={(e) =>
-                        onUpdate({
-                          isLatest: e.target.value === "LATEST",
-                        })
+                      options={[
+                        { value: "LATEST", label: "Latest" },
+                        { value: "EARLIEST", label: "Earliest" },
+                      ]}
+                      onChange={(val) =>
+                        onUpdate({ isLatest: val === "LATEST" })
                       }
-                      className="font-semibold"
-                    >
-                      <option value="LATEST">latest time of</option>
-                      <option value="EARLIEST">earliest time of</option>
-                    </LabeledSelectInput>
+                    />
                   )}
 
                   <LabeledSelectInput
@@ -264,23 +259,19 @@ export function NamazTimingCard({
                               }
                               className="bg-[#faf8fb]"
                             />
-                            <LabeledSelectInput
+                            <BinaryToggle
                               id={`adj-dir-${salahType}`}
                               label="Direction"
-                              labelSize="xs"
                               surface="subtle"
                               value={state.adjustmentDirection}
-                              onChange={(e) =>
-                                onUpdate({
-                                  adjustmentDirection: e.target.value as
-                                    | "EARLIER"
-                                    | "LATER",
-                                })
+                              options={[
+                                { value: "EARLIER", label: "Earlier" },
+                                { value: "LATER", label: "Later" },
+                              ]}
+                              onChange={(adjustmentDirection) =>
+                                onUpdate({ adjustmentDirection })
                               }
-                            >
-                              <option value="EARLIER">Minutes earlier</option>
-                              <option value="LATER">Minutes later</option>
-                            </LabeledSelectInput>
+                            />
                           </div>
                         )}
                       </div>

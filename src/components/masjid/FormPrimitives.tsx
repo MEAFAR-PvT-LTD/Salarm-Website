@@ -165,6 +165,62 @@ export function ToggleSwitch({
   );
 }
 
+interface BinaryToggleOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+interface BinaryToggleProps<T extends string> {
+  id?: string;
+  label: ReactNode;
+  value: T;
+  options: [BinaryToggleOption<T>, BinaryToggleOption<T>];
+  onChange: (value: T) => void;
+  surface?: "subtle" | "white";
+}
+
+export function BinaryToggle<T extends string>({
+  id,
+  label,
+  value,
+  options,
+  onChange,
+  surface = "white",
+}: BinaryToggleProps<T>) {
+  const bgClass = surface === "subtle" ? "bg-[#faf8fb]" : "bg-white";
+  return (
+    <div>
+      <FieldLabel htmlFor={id} size="xs">
+        {label}
+      </FieldLabel>
+      <div
+        id={id}
+        role="group"
+        className={`mt-1 grid grid-cols-2 rounded-xl border border-[#e7dce9] p-1 ${bgClass}`}
+      >
+        {options.map((opt) => {
+          const isSelected = value === opt.value;
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onChange(opt.value)}
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                isSelected
+                  ? "bg-[#22002b] text-white shadow-xs"
+                  : "text-[#5a4663] hover:text-[#22002b]"
+              }`}
+            >
+              {opt.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 interface LabeledTextInputProps extends TextInputProps {
   id: string;
   label: ReactNode;
