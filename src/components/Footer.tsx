@@ -83,7 +83,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href="/download"
+                  href="https://play.google.com/store/apps/details?id=com.qwibbler.salarm"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="transition-colors hover:text-[#ffcc00]"
                 >
                   Get the Android App
@@ -99,20 +101,16 @@ export function Footer() {
                   GitHub Repository
                 </a>
               </li>
-              <li>
-                <Link
-                  href="/mc"
-                  className="transition-colors hover:text-[#ffcc00]"
-                >
-                  See Masjid Card
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-          <p>&copy; 2026 Salarm. All rights reserved.</p>
+          <p>
+            &copy; 2026 Salarm. Based on{" "}
+            <a href="https://github.com/BlackyHawky/Clock">Clock</a>. Licensed
+            under <a href="https://gnu.org">GNU GPLv3</a>.
+          </p>
           <p>For all your Salah alarm needs.</p>
         </div>
       </div>

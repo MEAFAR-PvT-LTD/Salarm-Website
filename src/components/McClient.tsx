@@ -17,6 +17,9 @@ import {
 import { SCHEME_PREFIX, decodeMasjidQr } from "@/lib/masjid/qr-codec";
 import { resolveMasjidTimezone } from "@/lib/masjid/prayer-times";
 
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.qwibbler.salarm";
+
 export function McClient() {
   const searchParams = useSearchParams();
   const rawQuery = searchParams.toString();
@@ -25,6 +28,9 @@ export function McClient() {
   const deepLink = buildSalarmDeepLink(rawQuery);
   const qrQuery = rawQuery.replace(/\+/g, "%20");
   const canonicalQrUrl = qrQuery ? `${SCHEME_PREFIX}${qrQuery}` : "Salarm";
+  const playStoreUrl = qrQuery
+    ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(canonicalQrUrl)}`
+    : PLAY_STORE_URL;
 
   if (!hasAnyParam) {
     return (
@@ -51,13 +57,15 @@ export function McClient() {
               <span>Preview Sample Masjid Card</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link
-              href="/download"
+            <a
+              href={playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download Salarm for Android</span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
@@ -137,13 +145,15 @@ export function McClient() {
               <Smartphone className="h-4 w-4" aria-hidden="true" />
               <span>Open in Salarm</span>
             </a>
-            <Link
-              href="/download"
+            <a
+              href={playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-5 py-2.5 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Get Android App</span>
-            </Link>
+            </a>
           </div>
           <p className="mt-3 text-center text-[11px] text-[#5a4663]">
             Timezone: <span className="font-mono">{resolvedTz}</span> &middot;{" "}

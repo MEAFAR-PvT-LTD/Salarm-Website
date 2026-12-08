@@ -396,10 +396,15 @@ export default function HomePage() {
           className="bg-subtle-lattice pointer-events-none absolute inset-0 opacity-45"
         />
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold text-[#ffcc00]">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.qwibbler.salarm"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold text-[#ffcc00] transition-colors hover:bg-[#ffcc00]/20"
+          >
             <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Android Only • Play Store Testing In Progress</span>
-          </div>
+          </a>
 
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Ready to Set Your Salah Alarms?
