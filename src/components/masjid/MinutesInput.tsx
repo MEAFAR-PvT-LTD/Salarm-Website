@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { MINUTES_PRESETS } from "@/lib/masjid/timing-form";
+import { INPUT_BASE_CLASS } from "./FormPrimitives";
 
 interface MinutesInputProps {
   id: string;
@@ -14,8 +15,8 @@ interface MinutesInputProps {
 }
 
 /**
- * Numeric minutes input with a preset dropdown (0, 2, 5, 10, 15, 20, 30, 45, 60)
- * that also supports typing any custom number directly.
+ * Numeric minutes input with a "min" unit label and a preset dropdown
+ * (0, 2, 5, 10, 15, 20, 30, 45, 60) that also supports typing a custom number.
  */
 export function MinutesInput({
   id,
@@ -44,7 +45,7 @@ export function MinutesInput({
 
   return (
     <div ref={containerRef} className="relative mt-1">
-      <div className="flex items-center">
+      <div className="relative flex items-center">
         <input
           id={id}
           type="number"
@@ -52,17 +53,18 @@ export function MinutesInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setOpen(true)}
-          className={`w-full rounded-xl border border-[#e7dce9] py-2 pl-3 pr-9 text-sm font-semibold text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40 ${className}`}
+          className={`${INPUT_BASE_CLASS} py-2 pl-3 pr-16 font-semibold ${className}`}
         />
         <button
           type="button"
           aria-label="Choose preset minutes"
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
-          className="absolute right-1.5 inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#5a4663] transition-colors hover:bg-[#f3edf6] hover:text-[#22002b]"
+          className="absolute right-1.5 inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#5a4663] transition-colors hover:bg-[#f3edf6] hover:text-[#22002b]"
         >
+          <span>min</span>
           <ChevronDown
-            className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+            className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
       </div>

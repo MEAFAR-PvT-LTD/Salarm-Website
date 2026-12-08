@@ -37,6 +37,7 @@ import type {
 } from "@/lib/masjid/types";
 import { MasjidDetailsSection } from "./MasjidDetailsSection";
 import { NamazTimingCard } from "./NamazTimingCard";
+import { ActionButton, SectionCard, Tag } from "./FormPrimitives";
 
 function getSupportedTimezones(): string[] {
   try {
@@ -468,7 +469,7 @@ function MasjidEditorForm({ rawQuery }: { rawQuery: string }) {
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#22002b]/15 bg-white px-3 py-1 text-xs font-semibold text-[#22002b]">
+          <Tag variant="outline" className="px-3 py-1 text-xs">
             <Sparkles
               className="h-3.5 w-3.5 text-[#ffcc00]"
               aria-hidden="true"
@@ -478,7 +479,7 @@ function MasjidEditorForm({ rawQuery }: { rawQuery: string }) {
                 ? "Edit Masjid Configuration"
                 : "New Masjid Card"}
             </span>
-          </div>
+          </Tag>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#22002b] sm:text-4xl">
             {initial.isEditing ? "Edit Masjid" : "Create a Masjid"}
           </h1>
@@ -555,25 +556,12 @@ function MasjidEditorForm({ rawQuery }: { rawQuery: string }) {
       />
 
       {/* Section 2: Namaz Timings */}
-      <section
-        aria-labelledby="namaz-timings-heading"
-        className="rounded-3xl border border-[#e7dce9] bg-white p-5 shadow-sm sm:p-8"
+      <SectionCard
+        headingId="namaz-timings-heading"
+        title="Namaz Timings"
+        description="Configure jamaat times for each prayer. Zuhr and Juma use fixed times; Fajr, Asr, Maghrib, and Isha are calculated relative to prayer times within each interval."
       >
-        <div className="border-b border-[#e7dce9] pb-4">
-          <h2
-            id="namaz-timings-heading"
-            className="text-xl font-extrabold tracking-tight text-[#22002b]"
-          >
-            Namaz Timings
-          </h2>
-          <p className="mt-1 text-xs text-[#5a4663]">
-            Configure jamaat times for each prayer. Zuhr and Juma use fixed
-            times; Fajr, Asr, Maghrib, and Isha are calculated relative to
-            prayer times within each interval.
-          </p>
-        </div>
-
-        <div className="mt-6 grid gap-4">
+        <div className="grid gap-4">
           {PRAYER_ORDER.map((salahType) => (
             <NamazTimingCard
               key={salahType}
@@ -591,30 +579,26 @@ function MasjidEditorForm({ rawQuery }: { rawQuery: string }) {
             />
           ))}
         </div>
-      </section>
+      </SectionCard>
 
       {/* Bottom Save Bar */}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
         {initial.isEditing && (
-          <button
-            type="button"
+          <ActionButton
+            variant="secondary"
             onClick={() => router.push(`/mc?${rawQuery}`)}
-            className="inline-flex items-center justify-center rounded-full border border-[#22002b]/20 bg-white px-6 py-3 text-sm font-bold text-[#22002b] transition-colors hover:bg-[#f3edf6]"
           >
             Cancel
-          </button>
+          </ActionButton>
         )}
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ffcc00] px-8 py-3 text-sm font-bold text-[#22002b] shadow-sm transition-all hover:bg-[#ffd633] hover:shadow-md active:scale-[0.99]"
-        >
+        <ActionButton variant="primary" type="submit">
           <Check className="h-4 w-4" aria-hidden="true" />
           <span>
             {initial.isEditing
               ? "Save Changes & View Card"
               : "Save & View Masjid Card"}
           </span>
-        </button>
+        </ActionButton>
       </div>
     </form>
   );

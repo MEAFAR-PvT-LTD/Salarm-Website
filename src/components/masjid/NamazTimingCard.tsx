@@ -8,6 +8,7 @@ import {
   type TimingFormState,
 } from "@/lib/masjid/timing-form";
 import type { RoundingDirection, SalahType } from "@/lib/masjid/types";
+import { FieldLabel, SelectInput, Tag, TextInput } from "./FormPrimitives";
 import { MinutesInput } from "./MinutesInput";
 
 interface NamazTimingCardProps {
@@ -62,9 +63,9 @@ export function NamazTimingCard({
               <h3 className="text-base font-extrabold text-[#22002b]">
                 {PRAYER_LABELS[salahType]}
               </h3>
-              <span className="rounded-full bg-[#f3edf6] px-2 py-0.5 text-[11px] font-semibold text-[#5a4663]">
+              <Tag variant="subtle">
                 {isFixed ? "Fixed Time" : "Relative Time"}
-              </span>
+              </Tag>
             </div>
             <p className="mt-0.5 text-xs text-[#5a4663]">
               {describeTimingSummary(state)}
@@ -73,10 +74,10 @@ export function NamazTimingCard({
         </div>
 
         {state.enabled && previewTime && previewTime !== "--:--" && (
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7dce9] bg-white px-3 py-1 text-xs font-bold text-[#22002b]">
+          <Tag variant="outline" className="px-3 py-1 text-xs font-bold">
             <Clock className="h-3.5 w-3.5 text-[#ffcc00]" />
             <span>Today: {previewTime}</span>
-          </div>
+          </Tag>
         )}
       </div>
 
@@ -85,35 +86,28 @@ export function NamazTimingCard({
         <div className="mt-4 border-t border-[#e7dce9]/80 pt-4">
           {isFixed ? (
             <div className="flex flex-wrap items-center gap-3">
-              <label
-                htmlFor={`fixed-time-${salahType}`}
-                className="text-xs font-bold text-[#22002b]"
-              >
+              <FieldLabel htmlFor={`fixed-time-${salahType}`}>
                 Jamaat Time:
-              </label>
-              <input
+              </FieldLabel>
+              <TextInput
                 id={`fixed-time-${salahType}`}
                 type="time"
                 value={state.fixedTime}
                 onChange={(e) => onUpdate({ fixedTime: e.target.value })}
-                className="rounded-xl border border-[#e7dce9] bg-white px-3.5 py-2 font-mono text-sm font-semibold text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+                className="w-auto font-mono font-semibold"
               />
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Primary Relative Row */}
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#5a4663]">
                   Event time set at
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                   <div>
-                    <label
-                      htmlFor={`offset-min-${salahType}`}
-                      className="block text-[11px] font-semibold text-[#5a4663]"
-                    >
+                    <FieldLabel htmlFor={`offset-min-${salahType}`} size="xs">
                       Minutes
-                    </label>
+                    </FieldLabel>
                     <MinutesInput
                       id={`offset-min-${salahType}`}
                       value={state.offsetMinutes}
@@ -122,38 +116,30 @@ export function NamazTimingCard({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor={`offset-dir-${salahType}`}
-                      className="block text-[11px] font-semibold text-[#5a4663]"
-                    >
+                    <FieldLabel htmlFor={`offset-dir-${salahType}`} size="xs">
                       Direction
-                    </label>
-                    <select
+                    </FieldLabel>
+                    <SelectInput
                       id={`offset-dir-${salahType}`}
                       value={state.offsetDirection}
                       onChange={(e) =>
                         onUpdate({
-                          offsetDirection: e.target.value as
-                            | "AFTER"
-                            | "BEFORE",
+                          offsetDirection: e.target.value as "AFTER" | "BEFORE",
                         })
                       }
-                      className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3 py-2 text-sm font-semibold text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+                      className="mt-1 font-semibold"
                     >
                       <option value="AFTER">Minutes after</option>
                       <option value="BEFORE">Minutes before</option>
-                    </select>
+                    </SelectInput>
                   </div>
 
                   {!isMaghribAnchor && (
                     <div>
-                      <label
-                        htmlFor={`extreme-${salahType}`}
-                        className="block text-[11px] font-semibold text-[#5a4663]"
-                      >
+                      <FieldLabel htmlFor={`extreme-${salahType}`} size="xs">
                         Interval Extreme
-                      </label>
-                      <select
+                      </FieldLabel>
+                      <SelectInput
                         id={`extreme-${salahType}`}
                         value={state.isLatest ? "LATEST" : "EARLIEST"}
                         onChange={(e) =>
@@ -161,22 +147,19 @@ export function NamazTimingCard({
                             isLatest: e.target.value === "LATEST",
                           })
                         }
-                        className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3 py-2 text-sm font-semibold text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+                        className="mt-1 font-semibold"
                       >
                         <option value="LATEST">Latest time of</option>
                         <option value="EARLIEST">Earliest time of</option>
-                      </select>
+                      </SelectInput>
                     </div>
                   )}
 
                   <div>
-                    <label
-                      htmlFor={`anchor-${salahType}`}
-                      className="block text-[11px] font-semibold text-[#5a4663]"
-                    >
+                    <FieldLabel htmlFor={`anchor-${salahType}`} size="xs">
                       Reference Event
-                    </label>
-                    <select
+                    </FieldLabel>
+                    <SelectInput
                       id={`anchor-${salahType}`}
                       value={state.anchorEvent}
                       onChange={(e) =>
@@ -185,14 +168,14 @@ export function NamazTimingCard({
                             .value as TimingFormState["anchorEvent"],
                         })
                       }
-                      className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3 py-2 text-sm font-semibold text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+                      className="mt-1 font-semibold"
                     >
                       {ANCHOR_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
                       ))}
-                    </select>
+                    </SelectInput>
                   </div>
                 </div>
               </div>
@@ -215,9 +198,7 @@ export function NamazTimingCard({
                       : "Rounding & adjustment options"}
                   </span>
                   {state.roundingEnabled && !isAdvancedOpen && (
-                    <span className="rounded-full bg-[#ffcc00]/30 px-2 py-0.5 text-[10px] font-bold text-[#22002b]">
-                      Active
-                    </span>
+                    <Tag variant="accent">Active</Tag>
                   )}
                 </button>
 
@@ -244,14 +225,15 @@ export function NamazTimingCard({
                       {state.roundingEnabled && (
                         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                           <div>
-                            <label
+                            <FieldLabel
                               htmlFor={`round-dir-${salahType}`}
-                              className="block text-[11px] font-semibold text-[#5a4663]"
+                              size="xs"
                             >
                               Rounding Direction
-                            </label>
-                            <select
+                            </FieldLabel>
+                            <SelectInput
                               id={`round-dir-${salahType}`}
+                              surface="subtle"
                               value={state.roundingDirection}
                               onChange={(e) =>
                                 onUpdate({
@@ -259,20 +241,20 @@ export function NamazTimingCard({
                                     .value as RoundingDirection,
                                 })
                               }
-                              className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none"
+                              className="mt-1"
                             >
                               <option value="NEAREST">To the nearest</option>
                               <option value="UP">Up to</option>
                               <option value="DOWN">Down to</option>
-                            </select>
+                            </SelectInput>
                           </div>
                           <div>
-                            <label
+                            <FieldLabel
                               htmlFor={`round-int-${salahType}`}
-                              className="block text-[11px] font-semibold text-[#5a4663]"
+                              size="xs"
                             >
                               Interval (minutes)
-                            </label>
+                            </FieldLabel>
                             <MinutesInput
                               id={`round-int-${salahType}`}
                               min={1}
@@ -306,12 +288,12 @@ export function NamazTimingCard({
                         {state.adjustmentEnabled && (
                           <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                             <div>
-                              <label
+                              <FieldLabel
                                 htmlFor={`adj-min-${salahType}`}
-                                className="block text-[11px] font-semibold text-[#5a4663]"
+                                size="xs"
                               >
                                 Adjustment (minutes)
-                              </label>
+                              </FieldLabel>
                               <MinutesInput
                                 id={`adj-min-${salahType}`}
                                 value={state.adjustmentMinutes}
@@ -322,14 +304,15 @@ export function NamazTimingCard({
                               />
                             </div>
                             <div>
-                              <label
+                              <FieldLabel
                                 htmlFor={`adj-dir-${salahType}`}
-                                className="block text-[11px] font-semibold text-[#5a4663]"
+                                size="xs"
                               >
                                 Direction
-                              </label>
-                              <select
+                              </FieldLabel>
+                              <SelectInput
                                 id={`adj-dir-${salahType}`}
+                                surface="subtle"
                                 value={state.adjustmentDirection}
                                 onChange={(e) =>
                                   onUpdate({
@@ -338,11 +321,11 @@ export function NamazTimingCard({
                                       | "LATER",
                                   })
                                 }
-                                className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none"
+                                className="mt-1"
                               >
                                 <option value="EARLIER">Minutes earlier</option>
                                 <option value="LATER">Minutes later</option>
-                              </select>
+                              </SelectInput>
                             </div>
                           </div>
                         )}

@@ -5,6 +5,13 @@ import { useState } from "react";
 import { Globe, Loader2, Map, MapPin, Navigation, Search } from "lucide-react";
 import tzlookup from "tz-lookup";
 import { isValidTimeZone } from "@/lib/masjid/prayer-times";
+import {
+  ActionButton,
+  FieldLabel,
+  SelectInput,
+  Tag,
+  TextInput,
+} from "./FormPrimitives";
 
 const MapPicker = dynamic(
   () => import("./MapPicker").then((mod) => mod.MapPicker),
@@ -19,8 +26,11 @@ const MapPicker = dynamic(
 );
 
 interface NominatimAddress {
+  amenity?: string;
+  building?: string;
   road?: string;
   house_number?: string;
+  neighbourhood?: string;
   suburb?: string;
   city?: string;
   town?: string;
@@ -66,7 +76,26 @@ function extractCityFromNominatim(item: NominatimResult): string {
 
 function extractStreetFromNominatim(addr?: NominatimAddress): string {
   if (!addr) return "";
-  return [addr.house_number, addr.road].filter(Boolean).join(" ");
+  const roadPart = [addr.house_number, addr.road].filter(Boolean).join(" ");
+  if (roadPart) return roadPart;
+  return addr.amenity || addr.building || addr.neighbourhood || addr.suburb || "";
+}
+
+function resolveCanonicalTimeZone(lat: number, lon: number): string | null {
+  try {
+    const rawTz = tzlookup(lat, lon);
+    if (!isValidTimeZone(rawTz)) return null;
+    try {
+      const canonical = Intl.DateTimeFormat(undefined, {
+        timeZone: rawTz,
+      }).resolvedOptions().timeZone;
+      return isValidTimeZone(canonical) ? canonical : rawTz;
+    } catch {
+      return rawTz;
+    }
+  } catch {
+    return null;
+  }
 }
 
 interface LocationPickerProps {
@@ -79,9 +108,9 @@ interface LocationPickerProps {
   onCoordinatesChange: (lat: string, lon: string) => void;
   onTimezoneChange: (tz: string) => void;
   onAddressResolved: (details: {
-    address?: string;
-    cityName?: string;
-    countryName?: string;
+    address: string;
+    cityName: string;
+    countryName: string;
   }) => void;
 }
 
@@ -107,14 +136,15 @@ export function LocationPicker({
   const parsedLat = Number(latitude);
   const parsedLon = Number(longitude);
 
+  const timezoneOptions =
+    timezoneId && !timezones.includes(timezoneId)
+      ? [timezoneId, ...timezones]
+      : timezones;
+
   const applyCoordinatesAndTimezone = (lat: number, lon: number) => {
     onCoordinatesChange(lat.toFixed(5), lon.toFixed(5));
-    try {
-      const tz = tzlookup(lat, lon);
-      if (isValidTimeZone(tz)) onTimezoneChange(tz);
-    } catch {
-      // ignore
-    }
+    const tz = resolveCanonicalTimeZone(lat, lon);
+    if (tz) onTimezoneChange(tz);
   };
 
   const reverseGeocode = async (lat: number, lon: number) => {
@@ -126,12 +156,10 @@ export function LocationPicker({
       );
       if (!res.ok) return;
       const data = (await res.json()) as NominatimResult;
-      const city = extractCityFromNominatim(data);
-      const street = extractStreetFromNominatim(data.address);
       onAddressResolved({
-        address: street || undefined,
-        cityName: city || undefined,
-        countryName: data.address?.country || undefined,
+        address: extractStreetFromNominatim(data.address),
+        cityName: extractCityFromNominatim(data),
+        countryName: data.address?.country || "",
       });
     } catch {
       // Reverse geocoding is best-effort
@@ -191,12 +219,10 @@ export function LocationPicker({
     if (Number.isFinite(lat) && Number.isFinite(lon)) {
       applyCoordinatesAndTimezone(lat, lon);
     }
-    const city = extractCityFromNominatim(item);
-    const street = extractStreetFromNominatim(item.address);
     onAddressResolved({
-      address: street || undefined,
-      cityName: city || undefined,
-      countryName: item.address?.country || undefined,
+      address: extractStreetFromNominatim(item.address),
+      cityName: extractCityFromNominatim(item),
+      countryName: item.address?.country || "",
     });
     setSearchResults([]);
   };
@@ -216,11 +242,10 @@ export function LocationPicker({
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
+          <ActionButton
+            variant="pill"
             onClick={handleUseCurrentLocation}
             disabled={geoLoading}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#22002b]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#22002b] transition-colors hover:bg-[#f3edf6] disabled:opacity-60"
           >
             {geoLoading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -228,19 +253,14 @@ export function LocationPicker({
               <Navigation className="h-3.5 w-3.5" />
             )}
             <span>Use current location</span>
-          </button>
-          <button
-            type="button"
+          </ActionButton>
+          <ActionButton
+            variant={lookupOpen ? "pillActive" : "pill"}
             onClick={() => setLookupOpen((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              lookupOpen
-                ? "border-[#22002b] bg-[#22002b] text-white"
-                : "border-[#22002b]/20 bg-white text-[#22002b] hover:bg-[#f3edf6]"
-            }`}
           >
             <Map className="h-3.5 w-3.5" />
             <span>{lookupOpen ? "Hide map & search" : "Search city / map"}</span>
-          </button>
+          </ActionButton>
         </div>
       </div>
 
@@ -249,7 +269,8 @@ export function LocationPicker({
       {lookupOpen && (
         <div className="mt-3 space-y-3 rounded-xl border border-[#e7dce9] bg-white p-3">
           <div className="flex gap-2">
-            <input
+            <TextInput
+              surface="subtle"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -260,13 +281,12 @@ export function LocationPicker({
                 }
               }}
               placeholder="Search city, street, or masjid name..."
-              className="flex-1 rounded-lg border border-[#e7dce9] bg-[#faf8fb] px-3 py-1.5 text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none"
+              className="flex-1 py-1.5"
             />
-            <button
-              type="button"
+            <ActionButton
+              variant="dark"
               onClick={handleSearchLocation}
               disabled={searchLoading}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#22002b] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#2f043b] disabled:opacity-60"
             >
               {searchLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -274,7 +294,7 @@ export function LocationPicker({
                 <Search className="h-3.5 w-3.5" />
               )}
               <span>Search</span>
-            </button>
+            </ActionButton>
           </div>
 
           {searchError && (
@@ -311,70 +331,64 @@ export function LocationPicker({
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="masjid-lat"
-            className="block text-xs font-semibold text-[#5a4663]"
-          >
+          <FieldLabel htmlFor="masjid-lat" size="xs">
             Latitude
-          </label>
-          <input
+          </FieldLabel>
+          <TextInput
             id="masjid-lat"
             type="number"
             step="any"
             value={latitude}
             onChange={(e) => onCoordinatesChange(e.target.value, longitude)}
             placeholder="e.g. 31.5204"
-            className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3.5 py-2 font-mono text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+            className="mt-1 font-mono"
           />
         </div>
         <div>
-          <label
-            htmlFor="masjid-lon"
-            className="block text-xs font-semibold text-[#5a4663]"
-          >
+          <FieldLabel htmlFor="masjid-lon" size="xs">
             Longitude
-          </label>
-          <input
+          </FieldLabel>
+          <TextInput
             id="masjid-lon"
             type="number"
             step="any"
             value={longitude}
             onChange={(e) => onCoordinatesChange(latitude, e.target.value)}
             placeholder="e.g. 74.3587"
-            className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3.5 py-2 font-mono text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+            className="mt-1 font-mono"
           />
         </div>
       </div>
 
-      {/* Timezone */}
       <div className="mt-4">
-        <label
+        <FieldLabel
           htmlFor="masjid-timezone"
-          className="flex items-center gap-1.5 text-xs font-semibold text-[#5a4663]"
+          size="xs"
+          className="flex items-center gap-1.5"
         >
           <Globe className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Timezone</span>
           {hasValidCoords && !timezoneId && (
-            <span className="rounded-full bg-[#f3edf6] px-2 py-0.5 text-[11px] font-medium text-[#22002b]">
+            <Tag variant="subtle" className="text-[#22002b]">
               Auto-detected: {detectedTimezone}
-            </span>
+            </Tag>
           )}
-        </label>
-        <select
+        </FieldLabel>
+        <SelectInput
           id="masjid-timezone"
           value={timezoneId}
           onChange={(e) => onTimezoneChange(e.target.value)}
-          className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-white px-3.5 py-2 text-sm text-[#1b0a22] focus:border-[#22002b] focus:outline-none focus:ring-2 focus:ring-[#ffcc00]/40"
+          className="mt-1"
         >
           <option value="">
             Auto ({hasValidCoords ? detectedTimezone : "from coordinates"})
           </option>
-          {timezones.map((tz) => (
+          {timezoneOptions.map((tz) => (
             <option key={tz} value={tz}>
               {tz}
             </option>
           ))}
-        </select>
+        </SelectInput>
       </div>
     </div>
   );
