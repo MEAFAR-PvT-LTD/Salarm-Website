@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   Download,
@@ -9,7 +8,11 @@ import {
   Volume2,
   Vibrate,
 } from "lucide-react";
+import { BulletList } from "@/components/BulletList";
+import { PageHero } from "@/components/PageHero";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { SectionHeader } from "@/components/SectionHeader";
+import { ActionLink } from "@/components/UiPrimitives";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -130,6 +133,195 @@ const WIDGETS = [
   },
 ];
 
+const ADVANCED_ALARM_CARDS = [
+  {
+    src: "/gifs/edit_alarm_label_tags.gif",
+    alt: "Editing alarm labels and tags",
+    title: "Labels & Tagging",
+    description:
+      "Add custom labels and tags to filter and organize alarms effortlessly.",
+  },
+  {
+    src: "/gifs/edit_alarm_schedule.gif",
+    alt: "Editing alarm schedule and repeat days",
+    title: "Flexible Scheduling",
+    description:
+      "Set alarms to repeat on specific days or target a single specific date in the future.",
+  },
+  {
+    src: "/gifs/edit_alarm_international.gif",
+    alt: "Editing international timezone-locked alarm",
+    title: "International Timezone Lock",
+    description:
+      "Lock alarms to specific timezones so you never miss an event when traveling.",
+  },
+];
+
+const HARDWARE_AUDIO_CARDS = [
+  {
+    icon: Vibrate,
+    title: "Gesture & Hardware Controls",
+    description:
+      "Flip or shake device to dismiss or snooze; use power or volume buttons to control alarms.",
+  },
+  {
+    icon: Volume2,
+    title: "Custom Ringtones & Audio",
+    description:
+      "Supports custom titles, background artwork, custom audio files, and random ringtone playback.",
+  },
+];
+
+const MASJID_SHOWCASE_CARDS = [
+  {
+    src: "/gifs/add_masjid_alarm.gif",
+    alt: "Syncing Masjid Jamaat events to active alarms",
+    title: "Masjid Alarm Synchronization",
+    description: "Sync any masjid prayer event directly into your alarm list.",
+  },
+  {
+    src: "/gifs/masjid_card.gif",
+    alt: "Exporting printable Masjid timesheets and QR codes",
+    title: "Printable Timesheets & QR Sharing",
+    description:
+      "Export yearly timesheets in PNG, PDF, or SVG for A4 or Pocket Card printing.",
+  },
+];
+
+const RELATIONAL_ALARM_BULLETS = [
+  <>
+    <strong>Year-Round Single Rule:</strong> A single alarm rule automatically
+    adjusts as seasons change and daytime lengths shift throughout the year.
+  </>,
+  <>
+    <strong>Automatic Background Recalculation:</strong> Alarm timings update
+    dynamically when location or coordinates change via GPS or city selection.
+  </>,
+  <>
+    <strong>Window Caps:</strong> Configure &ldquo;no earlier than&rdquo; or
+    &ldquo;no later than&rdquo; time limits to prevent dynamic alarms from
+    shifting into unwanted hours.
+  </>,
+  <>
+    <strong>Auto-Silence Cutoffs:</strong> Dynamic cutoff times automatically
+    dismiss missed alarms before the subsequent prayer window begins.
+  </>,
+  <>
+    <strong>School of Thought Support:</strong> Dynamic calculation options for
+    both Shafi&apos;i and Hanafi Asr prayer times.
+  </>,
+];
+
+const MASJID_SUITE_BULLETS = [
+  <>
+    <strong>Custom Jama&apos;at Schedules:</strong> Configure 2 to 3 date
+    intervals per month (e.g., 1st–15th and 16th–31st) to accurately match
+    changing congregational times.
+  </>,
+  <>
+    <strong>Flexible Calculation Rules:</strong> Supports both fixed
+    jama&apos;at times (for Dhuhr/Juma) and relational offsets (e.g., 10 minutes
+    after latest prayer start time).
+  </>,
+  <>
+    <strong>Automated Device DND:</strong> Automatically enables Do Not Disturb
+    (DND) mode on device during jama&apos;at times with customizable pre- and
+    post-buffer minutes.
+  </>,
+  <>
+    <strong>Masjid Alarm Synchronization:</strong> Select which masjid events
+    sync directly into active alarms—integrating seamlessly like standard prayer
+    events.
+  </>,
+  <>
+    <strong>Printable Timesheets Export:</strong> Generate downloadable yearly
+    timesheets in PNG, PDF, or SVG formats, supporting A4 Portrait, A4
+    Landscape, or Pocket Card dimensions.
+  </>,
+  <>
+    <strong>QR Code Sharing &amp; Multi-Masjid:</strong> Export and import
+    complete masjid configurations via compact QR codes, and switch between
+    multiple saved mosque profiles.
+  </>,
+];
+
+const APPEARANCE_BULLETS = [
+  <>
+    <strong className="text-[#22002b]">Light, Dark &amp; AMOLED Themes:</strong>{" "}
+    Includes a pure black AMOLED mode to optimize battery consumption on OLED
+    displays.
+  </>,
+  <>
+    <strong className="text-[#22002b]">Dynamic Colors:</strong> Material You
+    dynamic color palette integration for Android 12+.
+  </>,
+  <>
+    <strong className="text-[#22002b]">Clock Styles:</strong> Switchable digital
+    and analog clock visual styles across screensavers and main tabs.
+  </>,
+];
+
+const SYSTEM_POWER_BULLETS = [
+  <>
+    <strong className="text-[#22002b]">Quick Settings Tiles:</strong> Toggle app
+    functions directly from the Android Quick Settings shade (Android 7+).
+  </>,
+  <>
+    <strong className="text-[#22002b]">Backup &amp; Restore:</strong> Full JSON
+    backup and restore for alarms, locations, and application preferences.
+  </>,
+  <>
+    <strong className="text-[#22002b]">Direct Boot Support:</strong> Operates
+    seamlessly during system boot before device unlocking (
+    <a
+      href="https://developer.android.com/privacy-and-security/direct-boot"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-0.5 font-semibold text-[#22002b] underline decoration-[#ffcc00] underline-offset-2"
+    >
+      Direct Boot
+      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+    </a>
+    ).
+  </>,
+  <>
+    <strong className="text-[#22002b]">Snapdragon Power-Off Alarms:</strong>{" "}
+    Compatibility with hardware power-off alarm triggers on select Snapdragon
+    devices.
+  </>,
+  <>
+    <strong className="text-[#22002b]">Reproducible Builds:</strong> Fully
+    transparent open-source builds (
+    <a
+      href="https://reproducible-builds.org/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-0.5 font-semibold text-[#22002b] underline decoration-[#ffcc00] underline-offset-2"
+    >
+      Reproducible Builds
+      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+    </a>
+    ).
+  </>,
+];
+
+function CaptionedPhone({
+  src,
+  alt,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+}) {
+  return (
+    <div className="text-center">
+      <PhoneFrame src={src} alt={alt} />
+      <p className="mt-2.5 text-xs font-medium text-[#5a4663]">{caption}</p>
+    </div>
+  );
+}
+
 function SectionBadge({
   iconSrc,
   label,
@@ -164,42 +356,27 @@ function SectionBadge({
 export default function FeaturesPage() {
   return (
     <div className="flex flex-col">
-      {/* Page Header */}
-      <section className="relative overflow-hidden bg-[#22002b] py-16 text-white sm:py-20">
-        <div
-          aria-hidden="true"
-          className="bg-subtle-lattice pointer-events-none absolute inset-0 opacity-50"
-        />
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#ffcc00]">
-            <span>Salarm Features</span>
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Full Clock Suite Meets Dynamic Salah Tools
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Salarm combines a full-featured clock suite with powerful, dynamic
-            Islamic prayer calculations, community mosque management, and
-            flexible home screen widgets.
-          </p>
-
-          {/* Quick Jump Pills */}
-          <nav
-            aria-label="Feature sections"
-            className="mt-8 flex flex-wrap justify-center gap-2"
-          >
-            {SECTION_NAV.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-[#ffcc00]/60 hover:bg-white/10 hover:text-[#ffcc00]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        badgeLabel="Salarm Features"
+        title="Full Clock Suite Meets Dynamic Salah Tools"
+        description="Salarm combines a full-featured clock suite with powerful, dynamic Islamic prayer calculations, community mosque management, and flexible home screen widgets."
+      >
+        {/* Quick Jump Pills */}
+        <nav
+          aria-label="Feature sections"
+          className="mt-8 flex flex-wrap justify-center gap-2"
+        >
+          {SECTION_NAV.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-[#ffcc00]/60 hover:bg-white/10 hover:text-[#ffcc00]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
 
       {/* 1. ALARMS SECTION */}
       <section
@@ -232,24 +409,16 @@ export default function FeaturesPage() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 xl:grid-cols-2">
-              <div className="text-center">
-                <PhoneFrame
-                  src="/gifs/new_normal_alarm.gif"
-                  alt="Creating a new normal alarm in Salarm"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Standard Alarm
-                </p>
-              </div>
-              <div className="text-center">
-                <PhoneFrame
-                  src="/gifs/new_alarm_after.gif"
-                  alt="Creating a relative alarm for X minutes from now"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Quick Relative Alarm
-                </p>
-              </div>
+              <CaptionedPhone
+                src="/gifs/new_normal_alarm.gif"
+                alt="Creating a new normal alarm in Salarm"
+                caption="Standard Alarm"
+              />
+              <CaptionedPhone
+                src="/gifs/new_alarm_after.gif"
+                alt="Creating a relative alarm for X minutes from now"
+                caption="Quick Relative Alarm"
+              />
             </div>
           </div>
 
@@ -269,48 +438,12 @@ export default function FeaturesPage() {
                 minutes before Fajr or 30 minutes after Dhuhr).
               </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-[#1b0a22] sm:text-base">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Year-Round Single Rule:</strong> A single alarm rule
-                    automatically adjusts as seasons change and daytime lengths
-                    shift throughout the year.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Automatic Background Recalculation:</strong> Alarm
-                    timings update dynamically when location or coordinates
-                    change via GPS or city selection.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Window Caps:</strong> Configure &ldquo;no earlier
-                    than&rdquo; or &ldquo;no later than&rdquo; time limits to
-                    prevent dynamic alarms from shifting into unwanted hours.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Auto-Silence Cutoffs:</strong> Dynamic cutoff times
-                    automatically dismiss missed alarms before the subsequent
-                    prayer window begins.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>School of Thought Support:</strong> Dynamic
-                    calculation options for both Shafi&apos;i and Hanafi Asr
-                    prayer times.
-                  </span>
-                </li>
-              </ul>
+              <BulletList
+                items={RELATIONAL_ALARM_BULLETS}
+                marker="accent"
+                className="mt-6 space-y-3 text-sm text-[#1b0a22] sm:text-base"
+                itemGapClassName="gap-3"
+              />
             </div>
 
             <div className="lg:order-1 lg:col-span-5">
@@ -334,83 +467,45 @@ export default function FeaturesPage() {
             </div>
 
             <div className="mt-10 grid gap-8 lg:grid-cols-3">
-              {/* Labels & Tagging */}
-              <div className="flex flex-col rounded-2xl border border-[#e7dce9] bg-white p-6">
-                <PhoneFrame
-                  src="/gifs/edit_alarm_label_tags.gif"
-                  alt="Editing alarm labels and tags"
-                />
-                <h4 className="mt-6 text-lg font-bold text-[#22002b]">
-                  Labels &amp; Tagging
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                  Add custom labels and tags to filter and organize alarms
-                  effortlessly.
-                </p>
-              </div>
-
-              {/* Flexible Scheduling */}
-              <div className="flex flex-col rounded-2xl border border-[#e7dce9] bg-white p-6">
-                <PhoneFrame
-                  src="/gifs/edit_alarm_schedule.gif"
-                  alt="Editing alarm schedule and repeat days"
-                />
-                <h4 className="mt-6 text-lg font-bold text-[#22002b]">
-                  Flexible Scheduling
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                  Set alarms to repeat on specific days or target a single
-                  specific date in the future.
-                </p>
-              </div>
-
-              {/* International Timezone Lock */}
-              <div className="flex flex-col rounded-2xl border border-[#e7dce9] bg-white p-6">
-                <PhoneFrame
-                  src="/gifs/edit_alarm_international.gif"
-                  alt="Editing international timezone-locked alarm"
-                />
-                <h4 className="mt-6 text-lg font-bold text-[#22002b]">
-                  International Timezone Lock
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                  Lock alarms to specific timezones so you never miss an event
-                  when traveling.
-                </p>
-              </div>
+              {ADVANCED_ALARM_CARDS.map((card) => (
+                <div
+                  key={card.title}
+                  className="flex flex-col rounded-2xl border border-[#e7dce9] bg-white p-6"
+                >
+                  <PhoneFrame src={card.src} alt={card.alt} />
+                  <h4 className="mt-6 text-lg font-bold text-[#22002b]">
+                    {card.title}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* Hardware & Audio Controls Strip */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-4 rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#22002b] text-[#ffcc00]">
-                  <Vibrate className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#22002b]">
-                    Gesture &amp; Hardware Controls
-                  </h4>
-                  <p className="mt-1 text-sm text-[#5a4663]">
-                    Flip or shake device to dismiss or snooze; use power or
-                    volume buttons to control alarms.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#22002b] text-[#ffcc00]">
-                  <Volume2 className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#22002b]">
-                    Custom Ringtones &amp; Audio
-                  </h4>
-                  <p className="mt-1 text-sm text-[#5a4663]">
-                    Supports custom titles, background artwork, custom audio
-                    files, and random ringtone playback.
-                  </p>
-                </div>
-              </div>
+              {HARDWARE_AUDIO_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="flex items-start gap-4 rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-5"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#22002b] text-[#ffcc00]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-[#22002b]">
+                        {card.title}
+                      </h4>
+                      <p className="mt-1 text-sm text-[#5a4663]">
+                        {card.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -422,18 +517,12 @@ export default function FeaturesPage() {
         className="scroll-mt-20 border-b border-[#e7dce9] bg-[#faf8fb] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-              Everyday Time Tools
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#22002b] sm:text-4xl">
-              World Clock, Timer &amp; Stopwatch
-            </h2>
-            <p className="mt-3 text-base text-[#5a4663]">
-              Everything you expect from a modern Android clock app—built right
-              in.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="Everyday Time Tools"
+            title="World Clock, Timer & Stopwatch"
+            description="Everything you expect from a modern Android clock app—built right in."
+            titleClassName="text-3xl font-extrabold tracking-tight text-[#22002b] sm:text-4xl"
+          />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-3">
             {CLOCK_TOOLS.map((tool) => (
@@ -446,14 +535,7 @@ export default function FeaturesPage() {
                 <p className="mt-4 text-sm leading-relaxed text-[#5a4663]">
                   {tool.description}
                 </p>
-                <ul className="mt-3 space-y-2 text-sm text-[#1b0a22]">
-                  {tool.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22002b]" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                <BulletList items={tool.bullets} />
                 <div className="mt-6 pt-2">
                   <PhoneFrame src={tool.gif} alt={tool.alt} />
                 </div>
@@ -504,24 +586,16 @@ export default function FeaturesPage() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-6">
-              <div className="text-center">
-                <PhoneFrame
-                  src="/gifs/salah_times.gif"
-                  alt="Salarm Salah Times live countdown"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Live Countdown &amp; Daily Schedule
-                </p>
-              </div>
-              <div className="text-center">
-                <PhoneFrame
-                  src="/gifs/salah_times_city.gif"
-                  alt="Inspecting Salah Times for different cities"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  City &amp; Coordinate Lookup
-                </p>
-              </div>
+              <CaptionedPhone
+                src="/gifs/salah_times.gif"
+                alt="Salarm Salah Times live countdown"
+                caption="Live Countdown & Daily Schedule"
+              />
+              <CaptionedPhone
+                src="/gifs/salah_times_city.gif"
+                alt="Inspecting Salah Times for different cities"
+                caption="City & Coordinate Lookup"
+              />
             </div>
           </div>
         </div>
@@ -535,24 +609,16 @@ export default function FeaturesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="grid gap-6 sm:grid-cols-2 lg:order-1 lg:col-span-6">
-              <div className="text-center">
-                <PhoneFrame
-                  src="/Screenshots/qibla.jpeg"
-                  alt="Salarm Qibla digital compass"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Compass Visualizer
-                </p>
-              </div>
-              <div className="text-center">
-                <PhoneFrame
-                  src="/gifs/qibla_advanced.gif"
-                  alt="Salarm Qibla interactive map alignment"
-                />
-                <p className="mt-2.5 text-xs font-medium text-[#5a4663]">
-                  Interactive Map Alignment (Salarm Exclusive)
-                </p>
-              </div>
+              <CaptionedPhone
+                src="/Screenshots/qibla.jpeg"
+                alt="Salarm Qibla digital compass"
+                caption="Compass Visualizer"
+              />
+              <CaptionedPhone
+                src="/gifs/qibla_advanced.gif"
+                alt="Salarm Qibla interactive map alignment"
+                caption="Interactive Map Alignment (Salarm Exclusive)"
+              />
             </div>
 
             <div className="lg:order-2 lg:col-span-6">
@@ -621,57 +687,12 @@ export default function FeaturesPage() {
                 timings, and automated quiet modes.
               </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-[#1b0a22] sm:text-base">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Custom Jama&apos;at Schedules:</strong> Configure 2
-                    to 3 date intervals per month (e.g., 1st–15th and 16th–31st)
-                    to accurately match changing congregational times.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Flexible Calculation Rules:</strong> Supports both
-                    fixed jama&apos;at times (for Dhuhr/Juma) and relational
-                    offsets (e.g., 10 minutes after latest prayer start time).
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Automated Device DND:</strong> Automatically enables
-                    Do Not Disturb (DND) mode on device during jama&apos;at
-                    times with customizable pre- and post-buffer minutes.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Masjid Alarm Synchronization:</strong> Select which
-                    masjid events sync directly into active alarms—integrating
-                    seamlessly like standard prayer events.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>Printable Timesheets Export:</strong> Generate
-                    downloadable yearly timesheets in PNG, PDF, or SVG formats,
-                    supporting A4 Portrait, A4 Landscape, or Pocket Card
-                    dimensions.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong>QR Code Sharing &amp; Multi-Masjid:</strong> Export
-                    and import complete masjid configurations via compact QR
-                    codes, and switch between multiple saved mosque profiles.
-                  </span>
-                </li>
-              </ul>
+              <BulletList
+                items={MASJID_SUITE_BULLETS}
+                marker="accent"
+                className="mt-6 space-y-3 text-sm text-[#1b0a22] sm:text-base"
+                itemGapClassName="gap-3"
+              />
             </div>
 
             <div className="lg:col-span-5">
@@ -683,32 +704,20 @@ export default function FeaturesPage() {
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2">
-            <div className="flex flex-col items-center rounded-3xl border border-[#e7dce9] bg-[#faf8fb] p-6 text-center">
-              <PhoneFrame
-                src="/gifs/add_masjid_alarm.gif"
-                alt="Syncing Masjid Jamaat events to active alarms"
-              />
-              <h3 className="mt-5 text-base font-bold text-[#22002b]">
-                Masjid Alarm Synchronization
-              </h3>
-              <p className="mt-1.5 max-w-sm text-sm text-[#5a4663]">
-                Sync any masjid prayer event directly into your alarm list.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center rounded-3xl border border-[#e7dce9] bg-[#faf8fb] p-6 text-center">
-              <PhoneFrame
-                src="/gifs/masjid_card.gif"
-                alt="Exporting printable Masjid timesheets and QR codes"
-              />
-              <h3 className="mt-5 text-base font-bold text-[#22002b]">
-                Printable Timesheets &amp; QR Sharing
-              </h3>
-              <p className="mt-1.5 max-w-sm text-sm text-[#5a4663]">
-                Export yearly timesheets in PNG, PDF, or SVG for A4 or Pocket
-                Card printing.
-              </p>
-            </div>
+            {MASJID_SHOWCASE_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="flex flex-col items-center rounded-3xl border border-[#e7dce9] bg-[#faf8fb] p-6 text-center"
+              >
+                <PhoneFrame src={card.src} alt={card.alt} />
+                <h3 className="mt-5 text-base font-bold text-[#22002b]">
+                  {card.title}
+                </h3>
+                <p className="mt-1.5 max-w-sm text-sm text-[#5a4663]">
+                  {card.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -759,14 +768,10 @@ export default function FeaturesPage() {
                     {widget.name}
                   </h3>
                 </div>
-                <ul className="mt-3 space-y-2 text-sm text-[#5a4663]">
-                  {widget.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22002b]" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                <BulletList
+                  items={widget.bullets}
+                  className="mt-3 space-y-2 text-sm text-[#5a4663]"
+                />
               </div>
             ))}
           </div>
@@ -779,18 +784,12 @@ export default function FeaturesPage() {
         className="scroll-mt-20 bg-white py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-              Tailored to Your Device
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#22002b] sm:text-4xl">
-              Customization &amp; Extra Features
-            </h2>
-            <p className="mt-3 text-base text-[#5a4663]">
-              Salarm offers extensive user interface theme options and
-              system-level integrations.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="Tailored to Your Device"
+            title="Customization & Extra Features"
+            description="Salarm offers extensive user interface theme options and system-level integrations."
+            titleClassName="text-3xl font-extrabold tracking-tight text-[#22002b] sm:text-4xl"
+          />
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             {/* Appearance & Themes */}
@@ -798,34 +797,12 @@ export default function FeaturesPage() {
               <h3 className="text-xl font-bold text-[#22002b]">
                 Appearance &amp; Themes
               </h3>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#5a4663]">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Light, Dark &amp; AMOLED Themes:
-                    </strong>{" "}
-                    Includes a pure black AMOLED mode to optimize battery
-                    consumption on OLED displays.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong className="text-[#22002b]">Dynamic Colors:</strong>{" "}
-                    Material You dynamic color palette integration for Android
-                    12+.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ffcc00] ring-2 ring-[#22002b]/20" />
-                  <span>
-                    <strong className="text-[#22002b]">Clock Styles:</strong>{" "}
-                    Switchable digital and analog clock visual styles across
-                    screensavers and main tabs.
-                  </span>
-                </li>
-              </ul>
+              <BulletList
+                items={APPEARANCE_BULLETS}
+                marker="accent"
+                className="mt-5 space-y-3 text-sm leading-relaxed text-[#5a4663]"
+                itemGapClassName="gap-3"
+              />
             </div>
 
             {/* System & Power Features */}
@@ -833,77 +810,13 @@ export default function FeaturesPage() {
               <h3 className="text-xl font-bold text-[#22002b]">
                 System &amp; Power Features
               </h3>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#5a4663]">
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22002b]" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Quick Settings Tiles:
-                    </strong>{" "}
-                    Toggle app functions directly from the Android Quick
-                    Settings shade (Android 7+).
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22002b]" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Backup &amp; Restore:
-                    </strong>{" "}
-                    Full JSON backup and restore for alarms, locations, and
-                    application preferences.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22002b]" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Direct Boot Support:
-                    </strong>{" "}
-                    Operates seamlessly during system boot before device
-                    unlocking (
-                    <a
-                      href="https://developer.android.com/privacy-and-security/direct-boot"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-semibold text-[#22002b] underline decoration-[#ffcc00] underline-offset-2"
-                    >
-                      Direct Boot
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                    ).
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22002b]" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Snapdragon Power-Off Alarms:
-                    </strong>{" "}
-                    Compatibility with hardware power-off alarm triggers on
-                    select Snapdragon devices.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22002b]" />
-                  <span>
-                    <strong className="text-[#22002b]">
-                      Reproducible Builds:
-                    </strong>{" "}
-                    Fully transparent open-source builds (
-                    <a
-                      href="https://reproducible-builds.org/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-semibold text-[#22002b] underline decoration-[#ffcc00] underline-offset-2"
-                    >
-                      Reproducible Builds
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                    ).
-                  </span>
-                </li>
-              </ul>
+              <BulletList
+                items={SYSTEM_POWER_BULLETS}
+                marker="plum"
+                markerSizeClassName="h-2 w-2"
+                className="mt-5 space-y-3 text-sm leading-relaxed text-[#5a4663]"
+                itemGapClassName="gap-3"
+              />
             </div>
           </div>
         </div>
@@ -921,14 +834,15 @@ export default function FeaturesPage() {
               status and download options.
             </p>
           </div>
-          <Link
+          <ActionLink
             href="/download"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ffcc00] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#ffd633]"
+            variant="primary"
+            className="shrink-0 gap-2 px-6 shadow-none hover:shadow-none active:scale-100"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Page</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </ActionLink>
         </div>
       </section>
     </div>

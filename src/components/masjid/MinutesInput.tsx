@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { MINUTES_PRESETS } from "@/lib/masjid/timing-form";
-import { INPUT_BASE_CLASS } from "./FormPrimitives";
+import { INPUT_BASE_CLASS } from "../FormPrimitives";
 
 interface MinutesInputProps {
   id: string;

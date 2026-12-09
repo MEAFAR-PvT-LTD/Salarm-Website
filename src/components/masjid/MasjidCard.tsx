@@ -19,6 +19,7 @@ import type {
   MasjidEvent,
   PaperFormat,
 } from "@/lib/masjid/types";
+import { FieldLabel, LabeledTextInput } from "../FormPrimitives";
 import { MasjidCardCanvas } from "./MasjidCardCanvas";
 
 interface MasjidCardProps {
@@ -60,6 +61,74 @@ function renderDataToOffscreenCanvas(
     renderMasjidCardToCanvas(ctx, data, widthPx, heightPx, iconImage);
   }
   return canvas;
+}
+
+function slugifyMasjidName(name: string): string {
+  return (
+    (name || "masjid")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "masjid"
+  );
+}
+
+function canvasToJpegPage(
+  canvas: HTMLCanvasElement,
+  pageWidthPt: number,
+  pageHeightPt: number
+) {
+  return {
+    jpegBytes: jpegDataUrlToBytes(canvas.toDataURL("image/jpeg", 0.96)),
+    widthPx: canvas.width,
+    heightPx: canvas.height,
+    pageWidthPt,
+    pageHeightPt,
+  };
+}
+
+interface SegmentedTabOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+function SegmentedTabs<T extends string>({
+  ariaLabel,
+  value,
+  options,
+  onChange,
+}: {
+  ariaLabel: string;
+  value: T;
+  options: readonly SegmentedTabOption<T>[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className="inline-flex rounded-full border border-[#e7dce9] bg-white p-1 shadow-xs"
+    >
+      {options.map((opt) => {
+        const isSelected = value === opt.value;
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => onChange(opt.value)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              isSelected
+                ? "bg-[#22002b] text-white"
+                : "text-[#5a4663] hover:text-[#22002b]"
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 function triggerDownload(blob: Blob, filename: string) {
@@ -123,11 +192,12 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
     return applyOverrides(base);
   }, [masjid, events, isFront, format, qrContent, applyOverrides]);
 
+  const masjidSlug = useMemo(
+    () => slugifyMasjidName(cardData.masjidName),
+    [cardData.masjidName]
+  );
+
   const fileSlug = useMemo(() => {
-    const slug = (cardData.masjidName || "masjid")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
     const suffix =
       format === "CARD"
         ? isFront
@@ -136,8 +206,8 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
         : format === "A4_PORTRAIT"
           ? "a4-portrait"
           : "a4-landscape";
-    return `${slug || "masjid"}-${suffix}`;
-  }, [cardData.masjidName, format, isFront]);
+    return `${masjidSlug}-${suffix}`;
+  }, [masjidSlug, format, isFront]);
 
   const loadIconForExport = () =>
     customImage !== null ? loadImageFromSrc(customImage) : loadDefaultIcon();
@@ -159,6 +229,9 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
 
   const handleDownloadPdf = async () => {
     const icon = await loadIconForExport();
+    let pdfBytes: Uint8Array;
+    let pdfName: string;
+
     if (format === "CARD") {
       const frontData = applyOverrides(
         generateMasjidCardData(masjid, events, {
@@ -177,55 +250,26 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
       const frontCanvas = renderDataToOffscreenCanvas(frontData, 1200, icon);
       const backCanvas = renderDataToOffscreenCanvas(backData, 1200, icon);
       const { width: vW, height: vH } = getVirtualDimensions("CARD");
-      const pdfBytes = buildPdfFromJpegPages([
-        {
-          jpegBytes: jpegDataUrlToBytes(
-            frontCanvas.toDataURL("image/jpeg", 0.96)
-          ),
-          widthPx: frontCanvas.width,
-          heightPx: frontCanvas.height,
-          pageWidthPt: vW,
-          pageHeightPt: vH,
-        },
-        {
-          jpegBytes: jpegDataUrlToBytes(
-            backCanvas.toDataURL("image/jpeg", 0.96)
-          ),
-          widthPx: backCanvas.width,
-          heightPx: backCanvas.height,
-          pageWidthPt: vW,
-          pageHeightPt: vH,
-        },
+      pdfBytes = buildPdfFromJpegPages([
+        canvasToJpegPage(frontCanvas, vW, vH),
+        canvasToJpegPage(backCanvas, vW, vH),
       ]);
-      const pdfName = `${
-        (cardData.masjidName || "masjid")
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "masjid"
-      }-card.pdf`;
-      triggerDownload(
-        new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" }),
-        pdfName
-      );
+      pdfName = `${masjidSlug}-card-${Date.now().toLocaleString()}.pdf`;
     } else {
       const widthPx = format === "A4_LANDSCAPE" ? 1600 : 1200;
       const canvas = renderDataToOffscreenCanvas(cardData, widthPx, icon);
       const pageWidthPt = format === "A4_LANDSCAPE" ? 841.89 : 595.28;
       const pageHeightPt = format === "A4_LANDSCAPE" ? 595.28 : 841.89;
-      const pdfBytes = buildPdfFromJpegPages([
-        {
-          jpegBytes: jpegDataUrlToBytes(canvas.toDataURL("image/jpeg", 0.96)),
-          widthPx: canvas.width,
-          heightPx: canvas.height,
-          pageWidthPt,
-          pageHeightPt,
-        },
+      pdfBytes = buildPdfFromJpegPages([
+        canvasToJpegPage(canvas, pageWidthPt, pageHeightPt),
       ]);
-      triggerDownload(
-        new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" }),
-        `${fileSlug}.pdf`
-      );
+      pdfName = `${fileSlug}-${Date.now().toLocaleString()}.pdf`;
     }
+
+    triggerDownload(
+      new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" }),
+      pdfName
+    );
   };
 
   const hasCustomEdits =
@@ -276,136 +320,60 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
     <div className="flex w-full flex-col items-center gap-4">
       {/* Controls: (Card | A4) (Front/Portrait | Back/Landscape) + (PNG | SVG | PDF) */}
       <div className="flex w-full max-w-[740px] flex-wrap items-center justify-center gap-2">
-        {/* 1. Card | A4 */}
-        <div
-          role="tablist"
-          aria-label="Paper format"
-          className="inline-flex rounded-full border border-[#e7dce9] bg-white p-1 shadow-xs"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "CARD"}
-            onClick={() => setMode("CARD")}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              mode === "CARD"
-                ? "bg-[#22002b] text-white"
-                : "text-[#5a4663] hover:text-[#22002b]"
-            }`}
-          >
-            Card
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "A4"}
-            onClick={() => setMode("A4")}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              mode === "A4"
-                ? "bg-[#22002b] text-white"
-                : "text-[#5a4663] hover:text-[#22002b]"
-            }`}
-          >
-            A4
-          </button>
-        </div>
+        <SegmentedTabs
+          ariaLabel="Paper format"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "CARD", label: "Card" },
+            { value: "A4", label: "A4" },
+          ]}
+        />
 
-        {/* 2. Front/Portrait | Back/Landscape */}
-        <div
-          role="tablist"
-          aria-label={mode === "CARD" ? "Card side" : "A4 orientation"}
-          className="inline-flex rounded-full border border-[#e7dce9] bg-white p-1 shadow-xs"
-        >
-          {mode === "CARD" ? (
-            <>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={cardSide === "FRONT"}
-                onClick={() => setCardSide("FRONT")}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  cardSide === "FRONT"
-                    ? "bg-[#22002b] text-white"
-                    : "text-[#5a4663] hover:text-[#22002b]"
-                }`}
-              >
-                Front
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={cardSide === "BACK"}
-                onClick={() => setCardSide("BACK")}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  cardSide === "BACK"
-                    ? "bg-[#22002b] text-white"
-                    : "text-[#5a4663] hover:text-[#22002b]"
-                }`}
-              >
-                Back
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={a4Orientation === "PORTRAIT"}
-                onClick={() => setA4Orientation("PORTRAIT")}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  a4Orientation === "PORTRAIT"
-                    ? "bg-[#22002b] text-white"
-                    : "text-[#5a4663] hover:text-[#22002b]"
-                }`}
-              >
-                Portrait
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={a4Orientation === "LANDSCAPE"}
-                onClick={() => setA4Orientation("LANDSCAPE")}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  a4Orientation === "LANDSCAPE"
-                    ? "bg-[#22002b] text-white"
-                    : "text-[#5a4663] hover:text-[#22002b]"
-                }`}
-              >
-                Landscape
-              </button>
-            </>
-          )}
-        </div>
+        {mode === "CARD" ? (
+          <SegmentedTabs
+            ariaLabel="Card side"
+            value={cardSide}
+            onChange={setCardSide}
+            options={[
+              { value: "FRONT", label: "Front" },
+              { value: "BACK", label: "Back" },
+            ]}
+          />
+        ) : (
+          <SegmentedTabs
+            ariaLabel="A4 orientation"
+            value={a4Orientation}
+            onChange={setA4Orientation}
+            options={[
+              { value: "PORTRAIT", label: "Portrait" },
+              { value: "LANDSCAPE", label: "Landscape" },
+            ]}
+          />
+        )}
 
         {/* 3. Download: PNG | SVG | PDF */}
         <div className="inline-flex items-center gap-1 rounded-full border border-[#e7dce9] bg-white p-1 shadow-xs">
           <span className="inline-flex items-center gap-1 pl-2.5 pr-1 text-[11px] font-semibold text-[#5a4663]">
             <Download className="h-3 w-3" aria-hidden="true" />
           </span>
-          <button
-            type="button"
-            onClick={handleDownloadPng}
-            title="Download as PNG"
-            className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#22002b] transition-colors hover:bg-[#f3edf6]"
-          >
-            PNG
-          </button>
-          <button
-            type="button"
-            onClick={handleDownloadSvg}
-            title="Download as SVG"
-            className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#22002b] transition-colors hover:bg-[#f3edf6]"
-          >
-            SVG
-          </button>
-          <button
-            type="button"
-            onClick={handleDownloadPdf}
-            title="Download as PDF"
-            className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#22002b] transition-colors hover:bg-[#f3edf6]"
-          >
-            PDF
-          </button>
+          {(
+            [
+              { label: "PNG", title: "Download as PNG", onClick: handleDownloadPng },
+              { label: "SVG", title: "Download as SVG", onClick: handleDownloadSvg },
+              { label: "PDF", title: "Download as PDF", onClick: handleDownloadPdf },
+            ] as const
+          ).map((btn) => (
+            <button
+              key={btn.label}
+              type="button"
+              onClick={btn.onClick}
+              title={btn.title}
+              className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#22002b] transition-colors hover:bg-[#f3edf6]"
+            >
+              {btn.label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -434,9 +402,9 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
 
         <div className="mt-3 space-y-3">
           <div>
-            <span className="block text-xs font-medium text-[#5a4663]">
+            <FieldLabel htmlFor="mc-edit-image" size="xs">
               Masjid Image / Logo
-            </span>
+            </FieldLabel>
             <div className="mt-1 flex items-center gap-2">
               <input
                 ref={fileInputRef}
@@ -474,80 +442,60 @@ export function MasjidCard({ masjid, events, qrContent }: MasjidCardProps) {
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="mc-edit-name"
-              className="block text-xs font-medium text-[#5a4663]"
-            >
-              Masjid Name
-            </label>
-            <input
-              id="mc-edit-name"
-              type="text"
-              value={cardData.masjidName}
-              onChange={(e) => setCustomName(e.target.value)}
-              placeholder="Masjid name"
-              className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#22002b] outline-none focus:border-[#22002b]"
-            />
-          </div>
+          <LabeledTextInput
+            id="mc-edit-name"
+            label="Masjid Name"
+            labelSize="xs"
+            surface="subtle"
+            type="text"
+            value={cardData.masjidName}
+            onChange={(e) => setCustomName(e.target.value)}
+            placeholder="Masjid name"
+          />
 
-          <div>
-            <label
-              htmlFor="mc-edit-subtitle"
-              className="block text-xs font-medium text-[#5a4663]"
-            >
-              Masjid Subtitle
-            </label>
-            <input
-              id="mc-edit-subtitle"
-              type="text"
-              value={cardData.subtitle}
-              onChange={(e) => setCustomSubtitle(e.target.value)}
-              placeholder="Address, city, or subtitle"
-              className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#22002b] outline-none focus:border-[#22002b]"
-            />
-          </div>
+          <LabeledTextInput
+            id="mc-edit-subtitle"
+            label="Masjid Subtitle"
+            labelSize="xs"
+            surface="subtle"
+            type="text"
+            value={cardData.subtitle}
+            onChange={(e) => setCustomSubtitle(e.target.value)}
+            placeholder="Address, city, or subtitle"
+          />
 
           {(format !== "CARD" || isFront) && (
-            <div>
-              <label
-                htmlFor="mc-edit-footer-front"
-                className="block text-xs font-medium text-[#5a4663]"
-              >
-                {format === "CARD"
+            <LabeledTextInput
+              id="mc-edit-footer-front"
+              label={
+                format === "CARD"
                   ? "Masjid Footer (Front)"
-                  : "Masjid Footer (Line 1 / Front)"}
-              </label>
-              <input
-                id="mc-edit-footer-front"
-                type="text"
-                value={cardData.footerTextFront}
-                onChange={(e) => setCustomFooterFront(e.target.value)}
-                placeholder="e.g. Duhr at 1:30, Juma at 1:45"
-                className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#22002b] outline-none focus:border-[#22002b]"
-              />
-            </div>
+                  : "Masjid Footer (Line 1 / Front)"
+              }
+              labelSize="xs"
+              surface="subtle"
+              type="text"
+              value={cardData.footerTextFront}
+              onChange={(e) => setCustomFooterFront(e.target.value)}
+              placeholder="e.g. Duhr at 1:30, Juma at 1:45"
+            />
           )}
 
           {(format !== "CARD" || !isFront) && (
-            <div>
-              <label
-                htmlFor="mc-edit-footer-back"
-                className="block text-xs font-medium text-[#5a4663]"
-              >
-                {format === "CARD"
+            <LabeledTextInput
+              id="mc-edit-footer-back"
+              label={
+                format === "CARD"
                   ? "Masjid Footer (Back)"
-                  : "Masjid Footer (Line 2 / Back)"}
-              </label>
-              <input
-                id="mc-edit-footer-back"
-                type="text"
-                value={cardData.footerTextBack}
-                onChange={(e) => setCustomFooterBack(e.target.value)}
-                placeholder="e.g. Mgrb at time, changes daily"
-                className="mt-1 w-full rounded-xl border border-[#e7dce9] bg-[#faf8fb] px-3 py-2 text-sm text-[#22002b] outline-none focus:border-[#22002b]"
-              />
-            </div>
+                  : "Masjid Footer (Line 2 / Back)"
+              }
+              labelSize="xs"
+              surface="subtle"
+              type="text"
+              value={cardData.footerTextBack}
+              onChange={(e) => setCustomFooterBack(e.target.value)}
+              placeholder="e.g. Mgrb at time, changes daily"
+            />
           )}
         </div>
       </div>

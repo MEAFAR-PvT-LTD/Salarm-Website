@@ -37,7 +37,7 @@ import type {
 } from "@/lib/masjid/types";
 import { MasjidDetailsSection } from "./MasjidDetailsSection";
 import { NamazTimingCard } from "./NamazTimingCard";
-import { ActionButton, SectionCard, Tag } from "./FormPrimitives";
+import { ActionButton, SectionCard, Tag } from "../UiPrimitives";
 
 function getSupportedTimezones(): string[] {
   try {

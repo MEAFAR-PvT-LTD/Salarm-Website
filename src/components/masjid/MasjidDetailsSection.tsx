@@ -15,8 +15,8 @@ import {
   FieldLabel,
   LabeledSelectInput,
   LabeledTextInput,
-  SectionCard,
-} from "./FormPrimitives";
+} from "../FormPrimitives";
+import { SectionCard } from "../UiPrimitives";
 import { LocationPicker } from "./LocationPicker";
 
 interface MasjidDetailsSectionProps {

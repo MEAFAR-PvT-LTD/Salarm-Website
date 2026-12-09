@@ -1,3 +1,6 @@
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.qwibbler.salarm";
+
 export const GITHUB_OWNER = "qwibbler";
 export const GITHUB_REPO = "Salarm";
 export const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;

@@ -13,7 +13,9 @@ import {
   Smartphone,
 } from "lucide-react";
 import { PhoneFrame } from "@/components/PhoneFrame";
-import { GITHUB_README_URL } from "@/lib/releases";
+import { SectionHeader } from "@/components/SectionHeader";
+import { ActionLink } from "@/components/UiPrimitives";
+import { GITHUB_README_URL, PLAY_STORE_URL } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Salarm – Never Miss a Salah",
@@ -112,6 +114,36 @@ const WIDGET_PREVIEWS = [
   },
 ];
 
+const WHY_SALARM_HIGHLIGHTS = [
+  {
+    title: "Life Around Salah, Salah Around Life",
+    description:
+      "Build your daily routine around Salah without putting life on pause. Smart, adaptive scheduling keeps your prayers and plans in sync, all year round.",
+  },
+  {
+    title: "Innovation That Just Makes Sense",
+    description:
+      "Solve everyday problems with simple, thoughtfully designed features you didn't know you needed, but will wonder how you lived without.",
+  },
+  {
+    title: "Fully Customizable",
+    description:
+      "Personalize every detail of your alarms, from schedules and labels to themes, colors, and notification behavior.",
+  },
+];
+
+function SectionExploreLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#22002b] underline decoration-[#ffcc00] decoration-2 underline-offset-4 transition-colors hover:text-[#430a52]"
+    >
+      <span>{label}</span>
+      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </Link>
+  );
+}
+
 export default function HomePage() {
   return (
     <div className="flex flex-col">
@@ -146,26 +178,28 @@ export default function HomePage() {
               </p>
 
               <p className="mt-3 max-w-xl text-base leading-relaxed text-white/65">
-                Set your Salarm once, and wake up at the right time, summer
-                or winter, wherever you are in the world.
+                Set your Salarm once, and wake up at the right time, summer or
+winter, wherever you are in the world.
               </p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-                <Link
+                <ActionLink
                   href="/download"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#ffcc00] px-7 py-3.5 text-base font-bold text-[#22002b] shadow-lg shadow-[#ffcc00]/15 transition-all hover:bg-[#ffd633] hover:shadow-xl active:scale-[0.98]"
+                  variant="primary"
+                  className="gap-2.5 px-7 py-3.5 text-base shadow-lg shadow-[#ffcc00]/15 hover:shadow-xl active:scale-[0.98]"
                 >
                   <Download className="h-5 w-5" aria-hidden="true" />
                   <span>Download for Android</span>
-                </Link>
+                </ActionLink>
 
-                <Link
-                  href="/features"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-[#ffcc00]/50 hover:bg-white/10"
-                >
+                <ActionLink
+href="/features"
+variant="darkOutline"
+className="gap-2"
+>
                   <span>Explore Features</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </ActionLink>
               </div>
 
               {/* Supplied Brand Banner */}
@@ -206,52 +240,26 @@ export default function HomePage() {
       <section className="border-b border-[#e7dce9] bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-              Why Salarm
-            </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#22002b] sm:text-4xl">
-              Prayer Times Meet a Full-Featured Clock Suite
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-[#5a4663]">
-              Most prayer apps only send quiet notifications that are easy to
-              sleep through. Traditional alarm apps force you to manually update
-              your Fajr alarm every few weeks as seasons shift. Salarm unites
-              both worlds—giving you dependable alarms, world clock, timer,
-              stopwatch, Qibla, and Masjid tools in one open-source Android app.
-            </p>
+            <SectionHeader
+              eyebrow="Why Salarm"
+              title="Prayer Times Meet a Full-Featured Clock Suite"
+              description="Most prayer apps only send quiet notifications that are easy to sleep through. Traditional alarm apps force you to manually update your Fajr alarm every few weeks as seasons shift. Salarm unites both worlds—giving you dependable alarms, world clock, timer, stopwatch, Qibla, and Masjid tools in one open-source Android app."
+              descriptionClassName="mt-5 text-lg leading-relaxed text-[#5a4663]"
+            />
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
-              <p className="text-sm font-bold text-[#22002b]">
-                Year-Round Single Rule
-              </p>
+            {WHY_SALARM_HIGHLIGHTS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6"
+              >
+                <p className="text-sm font-bold text-[#22002b]">{item.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Anchor alarms to Salah times once and let them adjust
-                automatically across summer and winter.
+                  {item.description}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
-              <p className="text-sm font-bold text-[#22002b]">
-                Built for Real Mornings &amp; Travel
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Organize <span className="font-mono text-xs">#Salah</span>,{" "}
-                <span className="font-mono text-xs">#Masjid</span>,{" "}
-                <span className="font-mono text-xs">#Work</span>, and{" "}
-                <span className="font-mono text-xs">#International</span>{" "}
-                timezone-locked alarms side by side.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6">
-              <p className="text-sm font-bold text-[#22002b]">
-                AMOLED, Direct Boot &amp; Open Source
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-                Includes Light/Dark/AMOLED themes, Material You colors, JSON
-                backup/restore, Direct Boot, and reproducible builds.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -259,23 +267,14 @@ export default function HomePage() {
       {/* 3. Key Features Section */}
       <section className="bg-[#faf8fb] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-                Key Features
-              </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#22002b] sm:text-4xl">
-                Designed Around Every Prayer
-              </h2>
-            </div>
-            <Link
-              href="/features"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22002b] underline decoration-[#ffcc00] decoration-2 underline-offset-4 transition-colors hover:text-[#430a52]"
-            >
-              <span>See all features</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <SectionHeader
+            eyebrow="Key Features"
+            title="Designed Around Every Prayer"
+            align="left"
+            action={
+              <SectionExploreLink href="/features" label="See all features" />
+            }
+          />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {KEY_FEATURES.map((feature) => {
@@ -305,18 +304,11 @@ export default function HomePage() {
       {/* 4. How It Works Section */}
       <section className="border-t border-[#e7dce9] bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-              How It Works
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#22002b] sm:text-4xl">
-              Configure Once in Seconds
-            </h2>
-            <p className="mt-3 text-base text-[#5a4663]">
-              A straightforward workflow built directly into your Android alarm
-              experience.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="How It Works"
+            title="Configure Once in Seconds"
+            description="A straightforward workflow built directly into your Android alarm experience."
+          />
 
           <div className="mt-14 grid gap-10 lg:grid-cols-3">
             {HOW_IT_WORKS.map((item) => (
@@ -343,27 +335,20 @@ export default function HomePage() {
       {/* 5. Home Screen Widgets Strip */}
       <section className="border-t border-[#e7dce9] bg-[#faf8fb] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#430a52]">
-                Launcher Integration
-              </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#22002b] sm:text-3xl">
-                6 Customizable Home Screen Widgets
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#5a4663] sm:text-base">
-                Keep Salah timelines, live prayer countdowns, next alarms, and
-                digital or analog clocks right on your Android home screen.
-              </p>
-            </div>
-            <Link
+          <SectionHeader
+            eyebrow="Launcher Integration"
+            title="6 Customizable Home Screen Widgets"
+            description="Keep Salah timelines, live prayer countdowns, next alarms, and digital or analog clocks right on your Android home screen."
+            align="left"
+            titleClassName="text-2xl font-bold tracking-tight text-[#22002b] sm:text-3xl"
+            descriptionClassName="mt-2 max-w-2xl text-sm text-[#5a4663] sm:text-base"
+            action={
+              <SectionExploreLink
               href="/features#widgets"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#22002b] underline decoration-[#ffcc00] decoration-2 underline-offset-4 transition-colors hover:text-[#430a52]"
-            >
-              <span>Explore all 6 widgets</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+                label="Explore all 6 widgets"
+              />
+            }
+          />
 
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {WIDGET_PREVIEWS.map((widget) => (
@@ -397,7 +382,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <a
-            href="https://play.google.com/store/apps/details?id=com.qwibbler.salarm"
+            href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold text-[#ffcc00] transition-colors hover:bg-[#ffcc00]/20"
@@ -416,22 +401,23 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
+            <ActionLink
               href="/download"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#ffcc00] px-8 py-3.5 text-base font-bold text-[#22002b] shadow-lg transition-all hover:bg-[#ffd633] active:scale-[0.98]"
+              variant="primary"
+              className="gap-2.5 py-3.5 text-base shadow-lg active:scale-[0.98]"
             >
               <Download className="h-5 w-5" aria-hidden="true" />
               <span>Go to Download Page</span>
-            </Link>
-            <a
+            </ActionLink>
+            <ActionLink
               href={GITHUB_README_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-[#ffcc00]/50 hover:bg-white/10"
+              external
+              variant="darkOutline"
+              className="gap-2"
             >
               <span>View on GitHub</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </ActionLink>
           </div>
         </div>
       </section>

@@ -6,13 +6,12 @@ import { Globe, Loader2, Map, MapPin, Navigation, Search } from "lucide-react";
 import tzlookup from "tz-lookup";
 import { isValidTimeZone } from "@/lib/masjid/prayer-times";
 import {
-  ActionButton,
   FieldLabel,
   LabeledTextInput,
   SelectInput,
-  Tag,
   TextInput,
-} from "./FormPrimitives";
+} from "../FormPrimitives";
+import { ActionButton, Tag } from "../UiPrimitives";
 
 const MapPicker = dynamic(
   () => import("./MapPicker").then((mod) => mod.MapPicker),

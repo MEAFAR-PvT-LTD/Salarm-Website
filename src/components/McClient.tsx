@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -12,15 +12,29 @@ import {
   Smartphone,
 } from "lucide-react";
 import { MasjidCard } from "@/components/masjid/MasjidCard";
-import {
-  SAMPLE_MC_QUERY,
-  buildSalarmDeepLink,
-} from "@/lib/mc";
+import { ActionLink, Tag } from "@/components/UiPrimitives";
+import { SAMPLE_MC_QUERY, buildSalarmDeepLink } from "@/lib/mc";
 import { SCHEME_PREFIX, decodeMasjidQr } from "@/lib/masjid/qr-codec";
 import { resolveMasjidTimezone } from "@/lib/masjid/prayer-times";
+import { PLAY_STORE_URL } from "@/lib/releases";
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.qwibbler.salarm";
+function McStatusCard({
+  borderClassName = "border-[#e7dce9]",
+  children,
+}: {
+  borderClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mx-auto w-full max-w-xl px-4 py-12 sm:px-6 sm:py-16">
+      <div
+        className={`overflow-hidden rounded-3xl border ${borderClassName} bg-white p-6 shadow-sm sm:p-8`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function McClient() {
   const searchParams = useSearchParams();
@@ -36,90 +50,85 @@ export function McClient() {
 
   if (!hasAnyParam) {
     return (
-      <div className="mx-auto w-full max-w-xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="overflow-hidden rounded-3xl border border-[#e7dce9] bg-white p-6 shadow-sm sm:p-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#22002b]/15 bg-[#faf8fb] px-3 py-1 text-xs font-semibold text-[#22002b]">
-            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Salarm Masjid Card</span>
-          </div>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#22002b]">
-            No masjid configuration found
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
-            This page displays a masjid&apos;s prayer timetable card when you
-            scan its Salarm QR code. Scan a masjid QR code to view its timetable
-            in your browser, or preview a sample card below.
-          </p>
+      <McStatusCard>
+        <Tag
+          variant="outline"
+          className="border-[#22002b]/15 bg-[#faf8fb] px-3 py-1 text-xs"
+        >
+          <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Salarm Masjid Card</span>
+        </Tag>
+        <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#22002b]">
+          No masjid configuration found
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
+          This page displays a masjid&apos;s prayer timetable card when you scan
+          its Salarm QR code. Scan a masjid QR code to view its timetable in
+          your browser, or preview a sample card below.
+        </p>
 
-          <div className="mt-6 flex flex-col gap-3">
-            <Link
-              href="/masjid"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ffcc00] px-6 py-3 text-sm font-bold text-[#22002b] shadow-xs transition-all hover:bg-[#ffd633]"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Create a Masjid</span>
-            </Link>
-            <Link
-              href={`/mc${SAMPLE_MC_QUERY}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
-            >
-              <span>Preview Sample Masjid Card</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href={playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Salarm for Android</span>
-            </a>
-          </div>
+        <div className="mt-6 flex flex-col gap-3">
+          <ActionLink href="/masjid" variant="primary" className="w-full px-6">
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Create a Masjid</span>
+          </ActionLink>
+          <ActionLink
+            href={`/mc${SAMPLE_MC_QUERY}`}
+            variant="secondarySubtle"
+            className="w-full"
+          >
+            <span>Preview Sample Masjid Card</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </ActionLink>
+          <ActionLink
+            href={playStoreUrl}
+            external
+            variant="secondarySubtle"
+            className="w-full"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Download Salarm for Android</span>
+          </ActionLink>
         </div>
-      </div>
+      </McStatusCard>
     );
   }
 
   if (!parsed || !parsed.hasValidLocation) {
     return (
-      <div className="mx-auto w-full max-w-xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="overflow-hidden rounded-3xl border border-amber-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex items-start gap-3">
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
-              aria-hidden="true"
-            />
-            <div>
-              <h1 className="text-xl font-extrabold text-[#22002b]">
-                Incomplete or invalid masjid QR code
-              </h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#5a4663]">
-                This link does not contain valid location coordinates (
-                <code className="font-mono text-xs">loc=lat,lng</code>), so the
-                prayer timetable card cannot be calculated.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-3">
-            <a
-              href={deepLink}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ffcc00] px-6 py-3 text-sm font-bold text-[#22002b] shadow-xs transition-all hover:bg-[#ffd633]"
-            >
-              <Smartphone className="h-4 w-4" aria-hidden="true" />
-              <span>Open in Salarm App</span>
-            </a>
-            <Link
-              href={`/mc${SAMPLE_MC_QUERY}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-6 py-3 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
-            >
-              <span>Preview Sample Masjid Card</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </Link>
+      <McStatusCard borderClassName="border-amber-200">
+        <div className="flex items-start gap-3">
+          <AlertTriangle
+            className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+            aria-hidden="true"
+          />
+          <div>
+            <h1 className="text-xl font-extrabold text-[#22002b]">
+              Incomplete or invalid masjid QR code
+            </h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#5a4663]">
+              This link does not contain valid location coordinates (
+              <code className="font-mono text-xs">loc=lat,lng</code>), so the
+              prayer timetable card cannot be calculated.
+            </p>
           </div>
         </div>
-      </div>
+
+        <div className="mt-6 flex flex-col gap-3">
+          <ActionLink href={deepLink} variant="primary" className="w-full px-6">
+            <Smartphone className="h-4 w-4" aria-hidden="true" />
+            <span>Open in Salarm App</span>
+          </ActionLink>
+          <ActionLink
+            href={`/mc${SAMPLE_MC_QUERY}`}
+            variant="secondarySubtle"
+            className="w-full"
+          >
+            <span>Preview Sample Masjid Card</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </ActionLink>
+        </div>
+      </McStatusCard>
     );
   }
 
@@ -147,30 +156,32 @@ export function McClient() {
 
         <div className="w-full max-w-[440px] rounded-2xl border border-[#e7dce9] bg-white p-5 shadow-xs">
           <div className="flex flex-col gap-2.5 sm:flex-row">
-            <a
+            <ActionLink
               href={deepLink}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#ffcc00] px-5 py-2.5 text-sm font-bold text-[#22002b] shadow-xs transition-all hover:bg-[#ffd633]"
+              variant="primary"
+              className="flex-1 px-5 py-2.5"
             >
               <Smartphone className="h-4 w-4" aria-hidden="true" />
               <span>Open in Salarm</span>
-            </a>
-            <a
+            </ActionLink>
+            <ActionLink
               href={playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-5 py-2.5 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
+              external
+              variant="secondarySubtle"
+              className="flex-1 px-5 py-2.5"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Get Android App</span>
-            </a>
+            </ActionLink>
           </div>
-          <Link
+          <ActionLink
             href={`/masjid?${rawQuery}`}
-            className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#22002b]/20 bg-[#faf8fb] px-5 py-2.5 text-sm font-bold text-[#22002b] transition-all hover:bg-[#f3edf6]"
+            variant="secondarySubtle"
+            className="mt-2.5 w-full px-5 py-2.5"
           >
             <Pencil className="h-4 w-4" aria-hidden="true" />
             <span>Edit the masjid</span>
-          </Link>
+          </ActionLink>
           <p className="mt-3 text-center text-[11px] text-[#5a4663]">
             Timezone: <span className="font-mono">{resolvedTz}</span> &middot;{" "}
             {parsed.masjid.latitude.toFixed(4)},{" "}

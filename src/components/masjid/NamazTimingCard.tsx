@@ -12,10 +12,10 @@ import {
   BinaryToggle,
   FieldLabel,
   LabeledSelectInput,
-  Tag,
   TextInput,
   ToggleSwitch,
-} from "./FormPrimitives";
+} from "../FormPrimitives";
+import { Tag } from "../UiPrimitives";
 import { MinutesInput } from "./MinutesInput";
 
 interface NamazTimingCardProps {
@@ -112,8 +112,8 @@ export function NamazTimingCard({
                     label="Direction"
                     value={state.offsetDirection}
                     options={[
-                      { value: "AFTER", label: "After" },
                       { value: "BEFORE", label: "Before" },
+                      { value: "AFTER", label: "After" },
                     ]}
                     onChange={(offsetDirection) =>
                       onUpdate({ offsetDirection })
@@ -126,8 +126,8 @@ export function NamazTimingCard({
                       label="Interval Extreme"
                       value={state.isLatest ? "LATEST" : "EARLIEST"}
                       options={[
-                        { value: "LATEST", label: "Latest" },
                         { value: "EARLIEST", label: "Earliest" },
+                        { value: "LATEST", label: "Latest" },
                       ]}
                       onChange={(val) =>
                         onUpdate({ isLatest: val === "LATEST" })

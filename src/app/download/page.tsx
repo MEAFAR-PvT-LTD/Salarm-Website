@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Info, Smartphone } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import {
   ReleasesLoadingSkeleton,
   ReleasesSection,
 } from "@/components/ReleasesSection";
-import { GITHUB_README_URL } from "@/lib/releases";
-
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.qwibbler.salarm";
+import { GITHUB_README_URL, PLAY_STORE_URL } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Download & Releases",
@@ -19,26 +17,12 @@ export const metadata: Metadata = {
 export default function DownloadPage() {
   return (
     <div className="flex flex-col">
-      {/* Header */}
-      <section className="relative overflow-hidden bg-[#22002b] py-16 text-white sm:py-20">
-        <div
-          aria-hidden="true"
-          className="bg-subtle-lattice pointer-events-none absolute inset-0 opacity-50"
-        />
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#ffcc00]">
-            <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Android Only</span>
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Download Salarm
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Get the latest Android APK release, review changelogs, and browse
-            previous versions.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        badgeIcon={<Smartphone className="h-3.5 w-3.5" aria-hidden="true" />}
+        badgeLabel="Android Only"
+        title="Download Salarm"
+        description="Get the latest Android APK release, review changelogs, and browse previous versions."
+      />
 
       <div className="mx-auto w-full max-w-4xl space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {/* Play Store Link */}
@@ -49,9 +33,7 @@ export default function DownloadPage() {
               aria-hidden="true"
             />
             <div className="text-sm leading-relaxed text-[#1b0a22]">
-              <p className="font-bold text-[#22002b]">
-                Google Play Store
-              </p>
+              <p className="font-bold text-[#22002b]">Google Play Store</p>
               <p className="mt-1 text-[#5a4663]">
                 Install Salarm from Google Play, or download the latest APK
                 directly below or follow development on{" "}

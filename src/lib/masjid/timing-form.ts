@@ -33,43 +33,43 @@ export const CALC_METHODS: Array<{
   value: CalculationMethodName | "CUSTOM";
   label: string;
 }> = [
-  { value: "MUSLIM_WORLD_LEAGUE", label: "Muslim World League" },
-  { value: "EGYPTIAN", label: "Egyptian General Authority of Survey" },
-  { value: "KARACHI", label: "University of Islamic Sciences, Karachi" },
-  { value: "UMM_AL_QURA", label: "Umm Al-Qura University, Makkah" },
-  { value: "DUBAI", label: "Dubai" },
-  { value: "MOON_SIGHTING_COMMITTEE", label: "Moonsighting Committee" },
-  {
-    value: "NORTH_AMERICA",
-    label: "Islamic Society of North America (ISNA)",
-  },
-  { value: "KUWAIT", label: "Kuwait" },
-  { value: "QATAR", label: "Qatar" },
-  { value: "SINGAPORE", label: "Majlis Ugama Islam Singapura" },
-  { value: "OTHER", label: "Other (Default)" },
-  { value: "CUSTOM", label: "Custom Angles / Interval" },
-];
+    { value: "MUSLIM_WORLD_LEAGUE", label: "Muslim World League" },
+    { value: "EGYPTIAN", label: "Egyptian General Authority of Survey" },
+    { value: "KARACHI", label: "University of Islamic Sciences, Karachi" },
+    { value: "UMM_AL_QURA", label: "Umm Al-Qura University, Makkah" },
+    { value: "DUBAI", label: "Dubai" },
+    { value: "MOON_SIGHTING_COMMITTEE", label: "Moonsighting Committee" },
+    {
+      value: "NORTH_AMERICA",
+      label: "Islamic Society of North America (ISNA)",
+    },
+    { value: "KUWAIT", label: "Kuwait" },
+    { value: "QATAR", label: "Qatar" },
+    { value: "SINGAPORE", label: "Majlis Ugama Islam Singapura" },
+    { value: "OTHER", label: "Other (Default)" },
+    { value: "CUSTOM", label: "Custom Angles / Interval" },
+  ];
 
 export const EXPLICIT_HIGH_LAT_RULES: Array<{
   value: Exclude<HighLatitudeRuleName, "AUTO">;
   label: string;
 }> = [
-  { value: "MIDDLE_OF_THE_NIGHT", label: "Middle of the Night" },
-  { value: "SEVENTH_OF_THE_NIGHT", label: "Seventh of the Night" },
-  { value: "TWILIGHT_ANGLE", label: "Twilight Angle" },
-];
+    { value: "MIDDLE_OF_THE_NIGHT", label: "Middle of the Night" },
+    { value: "SEVENTH_OF_THE_NIGHT", label: "Seventh of the Night" },
+    { value: "TWILIGHT_ANGLE", label: "Twilight Angle" },
+  ];
 
 export const ANCHOR_OPTIONS: Array<{
   value: "FAJR" | "SUNRISE" | "DHUHR" | "ASR" | "MAGHRIB" | "ISHA";
   label: string;
 }> = [
-  { value: "FAJR", label: "Fajr" },
-  { value: "SUNRISE", label: "Sunrise" },
-  { value: "DHUHR", label: "Zuhr" },
-  { value: "ASR", label: "Asr" },
-  { value: "MAGHRIB", label: "Maghrib" },
-  { value: "ISHA", label: "Isha" },
-];
+    { value: "FAJR", label: "Fajr" },
+    { value: "SUNRISE", label: "Sunrise" },
+    { value: "DHUHR", label: "Zuhr" },
+    { value: "ASR", label: "Asr" },
+    { value: "MAGHRIB", label: "Maghrib" },
+    { value: "ISHA", label: "Isha" },
+  ];
 
 export interface TimingFormState {
   enabled: boolean;
@@ -116,7 +116,7 @@ export function defaultTimingForPrayer(salahType: SalahType): TimingFormState {
       fixedTime: "13:30",
       offsetMinutes: "0",
       offsetDirection: "AFTER",
-      isLatest: true,
+      isLatest: false,
       anchorEvent: "DHUHR",
       roundingEnabled: false,
       roundingDirection: "NEAREST",
@@ -304,7 +304,7 @@ export function describeTimingSummary(state: TimingFormState): string {
   const isMaghrib = state.anchorEvent === "MAGHRIB";
   const extremePart = isMaghrib
     ? anchorLabel
-    : `${state.isLatest ? "latest" : "earliest"} ${anchorLabel}`;
+    : `${state.isLatest ? "latest" : "earliest"} time of ${anchorLabel}`;
 
   let summary =
     offset === 0
@@ -318,11 +318,11 @@ export function describeTimingSummary(state: TimingFormState): string {
     );
     const rDir =
       state.roundingDirection === "UP"
-        ? "up to"
+        ? "up to the nearest"
         : state.roundingDirection === "DOWN"
-          ? "down to"
-          : "to nearest";
-    summary += ` · Round ${rDir} ${rInt}m`;
+          ? "down to the nearest"
+          : "to the nearest";
+    summary += ` · Rounded ${rDir} ${rInt}m`;
 
     if (state.adjustmentEnabled) {
       const adj = Math.max(
@@ -330,7 +330,7 @@ export function describeTimingSummary(state: TimingFormState): string {
         Number.parseInt(state.adjustmentMinutes || "0", 10) || 0
       );
       if (adj > 0) {
-        summary += `, ${adj}m ${state.adjustmentDirection === "EARLIER" ? "earlier" : "later"}`;
+        summary += ` · Adjusted to ${adj}m ${state.adjustmentDirection === "EARLIER" ? "earlier" : "later"}`;
       }
     }
   }

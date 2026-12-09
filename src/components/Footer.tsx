@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Smartphone } from "lucide-react";
-import { GITHUB_README_URL } from "@/lib/releases";
+import { GITHUB_README_URL, PLAY_STORE_URL } from "@/lib/releases";
 
 export function Footer() {
   return (
@@ -66,10 +66,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/mc"
+                  href="/masjid"
                   className="transition-colors hover:text-[#ffcc00]"
                 >
-                  Masjid Card
+                  Masjid
                 </Link>
               </li>
             </ul>
@@ -83,7 +83,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
-                  href="https://play.google.com/store/apps/details?id=com.qwibbler.salarm"
+                  href={PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#ffcc00]"
