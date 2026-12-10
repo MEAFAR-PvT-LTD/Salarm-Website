@@ -1,9 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Globe, Loader2, Map, MapPin, Navigation, Search } from "lucide-react";
 import tzlookup from "tz-lookup";
+import {
+  extractCityFromNominatim,
+  extractStreetFromNominatim,
+  type NominatimResult,
+} from "@/lib/masjid/nominatim";
 import { isValidTimeZone } from "@/lib/masjid/prayer-times";
 import {
   FieldLabel,
@@ -25,61 +30,8 @@ const MapPicker = dynamic(
   }
 );
 
-interface NominatimAddress {
-  amenity?: string;
-  building?: string;
-  road?: string;
-  house_number?: string;
-  neighbourhood?: string;
-  suburb?: string;
-  city?: string;
-  town?: string;
-  village?: string;
-  municipality?: string;
-  county?: string;
-  state?: string;
-  country?: string;
-}
-
-interface NominatimResult {
-  name?: string;
-  display_name: string;
-  addresstype?: string;
-  lat: string;
-  lon: string;
-  address?: NominatimAddress;
-}
-
-/**
- * Extracts the actual city/town/village name from a Nominatim result,
- * avoiding district/suburb/county fields when a city name is available.
- */
-function extractCityFromNominatim(item: NominatimResult): string {
-  const addr = item.address;
-  if (addr) {
-    if (addr.city) return addr.city;
-    if (addr.town) return addr.town;
-    if (addr.village) return addr.village;
-    if (addr.municipality) return addr.municipality;
-  }
-  if (
-    item.name &&
-    (item.addresstype === "city" ||
-      item.addresstype === "town" ||
-      item.addresstype === "village" ||
-      item.addresstype === "municipality")
-  ) {
-    return item.name;
-  }
-  return addr?.state || "";
-}
-
-function extractStreetFromNominatim(addr?: NominatimAddress): string {
-  if (!addr) return "";
-  const roadPart = [addr.house_number, addr.road].filter(Boolean).join(" ");
-  if (roadPart) return roadPart;
-  return addr.amenity || addr.building || addr.neighbourhood || addr.suburb || "";
-}
+const SEARCH_DEBOUNCE_MS = 400;
+const MIN_SEARCH_QUERY_LENGTH = 3;
 
 function resolveCanonicalTimeZone(lat: number, lon: number): string | null {
   try {
@@ -132,6 +84,14 @@ export function LocationPicker({
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<NominatimResult[]>([]);
   const [searchError, setSearchError] = useState<string | null>(null);
+
+  const searchAbortRef = useRef<AbortController | null>(null);
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchCacheRef = useRef<globalThis.Map<string, NominatimResult[]>>(
+    new globalThis.Map()
+  );
+  const inFlightQueryRef = useRef<string | null>(null);
+  const latestRequestIdRef = useRef(0);
 
   const parsedLat = Number(latitude);
   const parsedLon = Number(longitude);
@@ -187,31 +147,142 @@ export function LocationPicker({
     );
   };
 
-  const handleSearchLocation = async () => {
-    const q = searchQuery.trim();
+  const runSearch = useCallback(async (rawQuery: string) => {
+    const q = rawQuery.trim();
     if (!q) return;
+    const cacheKey = q.toLowerCase();
+
+    const cached = searchCacheRef.current.get(cacheKey);
+    if (cached) {
+      setSearchError(cached.length === 0 ? "No matching locations found." : null);
+      setSearchResults(cached);
+      setSearchLoading(false);
+      return;
+    }
+
+    if (inFlightQueryRef.current === cacheKey) {
+      return;
+    }
+
+    searchAbortRef.current?.abort();
+    const controller = new AbortController();
+    searchAbortRef.current = controller;
+    inFlightQueryRef.current = cacheKey;
+    const requestId = ++latestRequestIdRef.current;
+
     setSearchLoading(true);
     setSearchError(null);
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&q=${encodeURIComponent(
           q
-        )}`
+        )}`,
+        { signal: controller.signal }
       );
       if (!res.ok) throw new Error("Search failed");
       const data = (await res.json()) as NominatimResult[];
+      if (controller.signal.aborted || requestId !== latestRequestIdRef.current) {
+        return;
+      }
+      searchCacheRef.current.set(cacheKey, data);
       setSearchResults(data);
       if (data.length === 0) {
         setSearchError("No matching locations found.");
       }
-    } catch {
+    } catch (err) {
+      if (
+        (err instanceof DOMException && err.name === "AbortError") ||
+        controller.signal.aborted ||
+        requestId !== latestRequestIdRef.current
+      ) {
+        return;
+      }
       setSearchError(
         "Could not search right now. You can click the map or enter coordinates manually."
       );
     } finally {
+      if (inFlightQueryRef.current === cacheKey) {
+        inFlightQueryRef.current = null;
+      }
+      if (requestId === latestRequestIdRef.current) {
+        setSearchLoading(false);
+      }
+    }
+  }, []);
+
+  const handleSearchLocation = () => {
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+      searchDebounceRef.current = null;
+    }
+    void runSearch(searchQuery);
+  };
+
+  const handleSearchQueryChange = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    const trimmed = nextQuery.trim();
+    if (trimmed.length < MIN_SEARCH_QUERY_LENGTH) {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = null;
+      }
+      searchAbortRef.current?.abort();
+      inFlightQueryRef.current = null;
       setSearchLoading(false);
+      setSearchResults([]);
+      setSearchError(null);
+      return;
+    }
+
+    const cached = searchCacheRef.current.get(trimmed.toLowerCase());
+    if (cached) {
+      setSearchLoading(false);
+      setSearchResults(cached);
+      setSearchError(cached.length === 0 ? "No matching locations found." : null);
     }
   };
+
+  useEffect(() => {
+    if (!lookupOpen) {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = null;
+      }
+      searchAbortRef.current?.abort();
+      inFlightQueryRef.current = null;
+      return;
+    }
+
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < MIN_SEARCH_QUERY_LENGTH) {
+      return;
+    }
+
+    if (searchCacheRef.current.has(trimmed.toLowerCase())) {
+      return;
+    }
+
+    searchDebounceRef.current = setTimeout(() => {
+      searchDebounceRef.current = null;
+      void runSearch(trimmed);
+    }, SEARCH_DEBOUNCE_MS);
+
+    return () => {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = null;
+      }
+    };
+  }, [lookupOpen, searchQuery, runSearch]);
+
+  useEffect(() => {
+    return () => {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+      }
+      searchAbortRef.current?.abort();
+    };
+  }, []);
 
   const applySearchResult = (item: NominatimResult) => {
     const lat = Number(item.lat);
@@ -273,7 +344,7 @@ export function LocationPicker({
               surface="subtle"
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchQueryChange(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
