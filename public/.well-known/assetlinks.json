@@ -13,5 +13,18 @@
         "F7:39:D3:C1:37:8A:32:F4:93:60:1A:4D:98:62:1C:26:12:F0:8C:2F:77:06:2B:80:61:FC:E5:F9:27:8B:4C:A6"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.qwibbler.salarm.debug",
+      "sha256_cert_fingerprints": [
+        "A7:5B:D0:23:00:2F:EB:93:A3:D4:D3:4E:FB:44:32:6A:20:70:D4:E0:D4:41:FE:BB:8D:87:3E:81:83:A8:04:C2"
+      ]
+    }
   }
 ]
