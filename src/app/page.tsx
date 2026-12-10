@@ -99,18 +99,22 @@ const WIDGET_PREVIEWS = [
   {
     name: "Salah Timeline",
     src: "/imgs/appwidget_salah_timeline_preview.png",
+    hover: "/imgs/appwidget_salah_timeline_preview night.png",
   },
   {
     name: "Salah Countdown",
     src: "/imgs/appwidget_salah_countdown_preview.png",
+    hover: "/imgs/appwidget_salah_countdown_preview night.png",
   },
   {
     name: "Digital Clock",
     src: "/imgs/appwidget_digital_clock_preview.png",
+    hover: "/imgs/appwidget_digital_clock_preview night.png",
   },
   {
     name: "Analog Clock",
     src: "/imgs/appwidget_analog_clock_preview.png",
+    hover: "/imgs/appwidget_analog_clock_preview night.png",
   },
 ];
 
@@ -354,18 +358,30 @@ className="gap-2"
             {WIDGET_PREVIEWS.map((widget) => (
               <div
                 key={widget.name}
-                className="flex flex-col items-center rounded-2xl border border-[#e7dce9] bg-white p-4 text-center shadow-xs"
+                className="group flex flex-col items-center rounded-2xl border border-[#e7dce9] bg-white p-4 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="flex h-28 items-center justify-center">
+{/* Image preview */}
+                <div className="relative flex h-28 w-full items-center justify-center">
+{/* Day mode */}
                   <Image
                     src={widget.src}
-                    alt={`${widget.name} widget preview`}
+                    alt={`${widget.name} day mode preview`}
                     width={160}
                     height={112}
-                    className="max-h-24 w-auto object-contain"
+                    className="absolute max-h-24 w-auto object-contain opacity-100 transition-opacity duration-700 ease-in-out group-hover:opacity-0"
+                  />
+
+                  {/* Night mode */}
+                  <Image
+                    src={widget.hover}
+                    alt={`${widget.name} night mode preview`}
+                    width={160}
+                    height={112}
+                    className="absolute max-h-24 w-auto object-contain opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100"
                   />
                 </div>
-                <p className="mt-3 text-xs font-bold text-[#22002b] sm:text-sm">
+
+                <p className="mt-3 text-xs font-bold text-[#22002b] transition-colors duration-500 group-hover:text-[#735080] sm:text-sm">
                   {widget.name}
                 </p>
               </div>

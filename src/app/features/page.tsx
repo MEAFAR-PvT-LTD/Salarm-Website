@@ -74,7 +74,7 @@ const WIDGETS = [
   {
     name: "Digital Clock",
     subtitle: "Full Digital Suite",
-    preview: "/imgs/appwidget_digital_clock_preview.png",
+    preview: "/imgs/appwidget_digital_clock_preview night.png",
     bullets: [
       "Displays time, date, next alarm, and world clock cities.",
       "Toggle seconds display, 12/24-hour mode, and text shadows.",
@@ -84,7 +84,7 @@ const WIDGETS = [
   {
     name: "Analog Clock",
     subtitle: "Classic Clock Dials",
-    preview: "/imgs/appwidget_analog_clock_preview.png",
+    preview: "/imgs/appwidget_analog_clock_preview night.png",
     bullets: [
       "Multiple dial styles: Default, Flower, Sun, With Numbers, Roman Numerals, Without Numbers.",
       "Optional second hand with distinct styles (Default, Circle, Lollipop, Vintage).",
@@ -94,7 +94,7 @@ const WIDGETS = [
   {
     name: "Vertical Clock",
     subtitle: "Modern Stacked Layout",
-    preview: "/imgs/appwidget_vertical_preview.png",
+    preview: "/imgs/appwidget_vertical_preview night.png",
     bullets: [
       "Vertical hour and minute text arrangement.",
       "Integrated date display and next alarm indicator.",
@@ -104,7 +104,7 @@ const WIDGETS = [
   {
     name: "Next Alarm",
     subtitle: "Alarm Quick View",
-    preview: "/imgs/appwidget_next_alarm_preview.png",
+    preview: "/imgs/appwidget_next_alarm_preview night.png",
     bullets: [
       "Prominently displays the time and custom label of the next scheduled alarm.",
       "Configurable font size, text color, background transparency, and corner radius.",
@@ -114,7 +114,7 @@ const WIDGETS = [
   {
     name: "Salah Times (Timeline)",
     subtitle: "Complete Prayer Schedule",
-    preview: "/imgs/appwidget_salah_timeline_preview.png",
+    preview: "/imgs/appwidget_salah_timeline_preview night.png",
     bullets: [
       "Live timeline displaying all daily prayer times.",
       "Distinct highlight colors for current active and upcoming prayer events.",
@@ -124,7 +124,7 @@ const WIDGETS = [
   {
     name: "Salah Countdown",
     subtitle: "Focused Countdown",
-    preview: "/imgs/appwidget_salah_countdown_preview.png",
+    preview: "/imgs/appwidget_salah_countdown_preview night.png",
     bullets: [
       "Live countdown display to the next prayer event.",
       "Optional live seconds counter and symbol indicators.",
