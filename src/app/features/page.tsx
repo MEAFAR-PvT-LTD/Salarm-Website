@@ -361,6 +361,12 @@ export default function FeaturesPage() {
         title="Full Clock Suite Meets Dynamic Salah Tools"
         description="Salarm combines a full-featured clock suite with powerful, dynamic Islamic prayer calculations, community mosque management, and flexible home screen widgets."
       >
+        <div className="mt-5 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#ffcc00]">
+            100% Free &bull; No Ads
+          </span>
+        </div>
+
         {/* Quick Jump Pills */}
         <nav
           aria-label="Feature sections"

@@ -183,7 +183,7 @@ export default function HomePage() {
 
               <p className="mt-3 max-w-xl text-base leading-relaxed text-white/65">
                 Set your Salarm once, and wake up at the right time, summer or
-winter, wherever you are in the world.
+                winter, wherever you are in the world.
               </p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -197,14 +197,18 @@ winter, wherever you are in the world.
                 </ActionLink>
 
                 <ActionLink
-href="/features"
-variant="darkOutline"
-className="gap-2"
->
+                  href="/features"
+                  variant="darkOutline"
+                  className="gap-2"
+                >
                   <span>Explore Features</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </ActionLink>
               </div>
+
+              <p className="mt-4 text-sm font-medium text-white/70">
+                100% free &bull; No ads ever
+              </p>
 
               {/* Supplied Brand Banner */}
               <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#14001a] shadow-xl">
@@ -259,10 +263,10 @@ className="gap-2"
                 className="rounded-2xl border border-[#e7dce9] bg-[#faf8fb] p-6"
               >
                 <p className="text-sm font-bold text-[#22002b]">{item.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
+                <p className="mt-2 text-sm leading-relaxed text-[#5a4663]">
                   {item.description}
-              </p>
-            </div>
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -348,7 +352,7 @@ className="gap-2"
             descriptionClassName="mt-2 max-w-2xl text-sm text-[#5a4663] sm:text-base"
             action={
               <SectionExploreLink
-              href="/features#widgets"
+                href="/features#widgets"
                 label="Explore all 6 widgets"
               />
             }
@@ -360,9 +364,9 @@ className="gap-2"
                 key={widget.name}
                 className="group flex flex-col items-center rounded-2xl border border-[#e7dce9] bg-white p-4 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
-{/* Image preview */}
+                {/* Image preview */}
                 <div className="relative flex h-28 w-full items-center justify-center">
-{/* Day mode */}
+                  {/* Day mode */}
                   <Image
                     src={widget.src}
                     alt={`${widget.name} day mode preview`}
@@ -404,7 +408,7 @@ className="gap-2"
             className="inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/30 bg-[#ffcc00]/10 px-3.5 py-1 text-xs font-semibold text-[#ffcc00] transition-colors hover:bg-[#ffcc00]/20"
           >
             <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Android Only • Play Store Testing In Progress</span>
+            <span>Android Only • Available on Google Play</span>
           </a>
 
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -435,6 +439,10 @@ className="gap-2"
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ActionLink>
           </div>
+
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#ffcc00]/25 bg-[#ffcc00]/10 px-4 py-1 text-xs font-semibold tracking-wide text-[#ffcc00]">
+            100% Free &bull; No Ads
+          </p>
         </div>
       </section>
     </div>
